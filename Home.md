@@ -1,9 +1,9 @@
 Welcome to the XTU CLang StaticAnalyzer wiki!
 
-Statistics:
+#Statistics:
 
 Xerces:
-#Scanbuild
+Scanbuild
 563480 AnalysisConsumer - The # of basic blocks in the analyzed functions.
 115022 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
 135971 AnalysisConsumer - The # of functions at top level.
@@ -16,7 +16,7 @@ Xerces:
 1867956 ExprEngine       - The # of times we inlined a call
 5943 ExprEngine       - The # of times we re-evaluated a call without inlining
 
-#XTU
+XTU
 75445 AnalysisConsumer - The # of basic blocks in the analyzed functions.
 3734 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
 136410 AnalysisConsumer - The # of functions at top level.
@@ -29,7 +29,7 @@ Xerces:
 1007742 ExprEngine       - The # of times we inlined a call
 2095 ExprEngine       - The # of times we re-evaluated a call without inlining
 
-#XTU novisit
+XTU novisit
 76727 AnalysisConsumer - The # of basic blocks in the analyzed functions.
 3733 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
 133667 AnalysisConsumer - The # of functions at top level.
@@ -43,7 +43,7 @@ Xerces:
 2100 ExprEngine       - The # of times we re-evaluated a call without inlining
 
 VI:
-#SCAN BUILD
+SCAN BUILD
 7809 AnalysisConsumer - The # of basic blocks in the analyzed functions.
 195 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
 458 AnalysisConsumer - The # of functions at top level.
@@ -56,7 +56,7 @@ VI:
 20181 ExprEngine       - The # of times we inlined a call
 112 ExprEngine       - The # of times we re-evaluated a call without inlining
 
-#XTU 
+XTU 
 1888 AnalysisConsumer - The # of basic blocks in the analyzed functions.
 36 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
 95 AnalysisConsumer - The # of functions at top level.
@@ -69,7 +69,7 @@ VI:
 8116 ExprEngine       - The # of times we inlined a call
 30 ExprEngine       - The # of times we re-evaluated a call without inlining
 
-#XTU novisit
+XTU novisit
 1970 AnalysisConsumer - The # of basic blocks in the analyzed functions.
 39 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
 95 AnalysisConsumer - The # of functions at top level.
