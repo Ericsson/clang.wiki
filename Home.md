@@ -42,42 +42,42 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 * 1036426 ExprEngine       - The # of times we inlined a call
 * 2100 ExprEngine       - The # of times we re-evaluated a call without inlining
 
-VI:
-SCAN BUILD
-7809 AnalysisConsumer - The # of basic blocks in the analyzed functions.
-195 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
-458 AnalysisConsumer - The # of functions at top level.
-73.9488636364 AnalysisConsumer - The % of reachable basic blocks.
-355 AnalysisConsumer - The maximum number of basic blocks in a function.
-12941 CoreEngine       - The # of paths explored by the analyzer.
-6260709 CoreEngine       - The # of steps executed.
-46447 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
-1276540 ExprEngine       - The # of times RemoveDeadBindings is called
-20181 ExprEngine       - The # of times we inlined a call
-112 ExprEngine       - The # of times we re-evaluated a call without inlining
+## VI:
+### SCAN BUILD
+* 7809 AnalysisConsumer - The # of basic blocks in the analyzed functions.
+* 195 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
+* 458 AnalysisConsumer - The # of functions at top level.
+* 73.9488636364 AnalysisConsumer - The % of reachable basic blocks.
+* 355 AnalysisConsumer - The maximum number of basic blocks in a function.
+* 12941 CoreEngine       - The # of paths explored by the analyzer.
+* 6260709 CoreEngine       - The # of steps executed.
+* 46447 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
+* 1276540 ExprEngine       - The # of times RemoveDeadBindings is called
+* 20181 ExprEngine       - The # of times we inlined a call
+* 112 ExprEngine       - The # of times we re-evaluated a call without inlining
 
-XTU 
-1888 AnalysisConsumer - The # of basic blocks in the analyzed functions.
-36 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
-95 AnalysisConsumer - The # of functions at top level.
-74.213836478 AnalysisConsumer - The % of reachable basic blocks.
-212 AnalysisConsumer - The maximum number of basic blocks in a function.
-1718 CoreEngine       - The # of paths explored by the analyzer.
-1877562 CoreEngine       - The # of steps executed.
-11108 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
-338701 ExprEngine       - The # of times RemoveDeadBindings is called
-8116 ExprEngine       - The # of times we inlined a call
-30 ExprEngine       - The # of times we re-evaluated a call without inlining
+### XTU 
+* 1888 AnalysisConsumer - The # of basic blocks in the analyzed functions.
+* 36 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
+* 95 AnalysisConsumer - The # of functions at top level.
+* 74.213836478 AnalysisConsumer - The % of reachable basic blocks.
+* 212 AnalysisConsumer - The maximum number of basic blocks in a function.
+* 1718 CoreEngine       - The # of paths explored by the analyzer.
+* 1877562 CoreEngine       - The # of steps executed.
+* 11108 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
+* 338701 ExprEngine       - The # of times RemoveDeadBindings is called
+* 8116 ExprEngine       - The # of times we inlined a call
+* 30 ExprEngine       - The # of times we re-evaluated a call without inlining
 
-XTU novisit
-1970 AnalysisConsumer - The # of basic blocks in the analyzed functions.
-39 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
-95 AnalysisConsumer - The # of functions at top level.
-74.7628083491 AnalysisConsumer - The % of reachable basic blocks.
-212 AnalysisConsumer - The maximum number of basic blocks in a function.
-1776 CoreEngine       - The # of paths explored by the analyzer.
-1941745 CoreEngine       - The # of steps executed.
-12256 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
-346954 ExprEngine       - The # of times RemoveDeadBindings is called
-8094 ExprEngine       - The # of times we inlined a call
-31 ExprEngine       - The # of times we re-evaluated a call without inlining
+### XTU novisit
+* 1970 AnalysisConsumer - The # of basic blocks in the analyzed functions.
+* 39 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
+* 95 AnalysisConsumer - The # of functions at top level.
+* 74.7628083491 AnalysisConsumer - The % of reachable basic blocks.
+* 212 AnalysisConsumer - The maximum number of basic blocks in a function.
+* 1776 CoreEngine       - The # of paths explored by the analyzer.
+* 1941745 CoreEngine       - The # of steps executed.
+* 12256 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
+* 346954 ExprEngine       - The # of times RemoveDeadBindings is called
+* 8094 ExprEngine       - The # of times we inlined a call
+* 31 ExprEngine       - The # of times we re-evaluated a call without inlining
