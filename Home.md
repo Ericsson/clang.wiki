@@ -3,7 +3,7 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 # Statistics:
 
 ## Xerces:
-### Scanbuild
+### Non-XTU
 * 563480 AnalysisConsumer - The # of basic blocks in the analyzed functions.
 * 115022 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
 * 135971 AnalysisConsumer - The # of functions at top level.
