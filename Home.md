@@ -43,7 +43,7 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 * 2100 ExprEngine       - The # of times we re-evaluated a call without inlining
 
 ## VI:
-### SCAN BUILD
+### Non-XTU
 * 7809 AnalysisConsumer - The # of basic blocks in the analyzed functions.
 * 195 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
 * 458 AnalysisConsumer - The # of functions at top level.
