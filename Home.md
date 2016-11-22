@@ -4,17 +4,18 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 
 ## Xerces:
 ### Non-XTU
-* 563480 AnalysisConsumer - The # of basic blocks in the analyzed functions.
-* 115022 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
-* 135971 AnalysisConsumer - The # of functions at top level.
-* 94.289864191 AnalysisConsumer - The % of reachable basic blocks.
-* 237 AnalysisConsumer - The maximum number of basic blocks in a function.
-* 528016 CoreEngine       - The # of paths explored by the analyzer.
-* 66434158 CoreEngine       - The # of steps executed.
-* 216400 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
-* 15766587 ExprEngine       - The # of times RemoveDeadBindings is called
-* 1867956 ExprEngine       - The # of times we inlined a call
-* 5943 ExprEngine       - The # of times we re-evaluated a call without inlining
+*76765 AnalysisConsumer - The # of basic blocks in the analyzed functions.
+*3711 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
+*135971 AnalysisConsumer - The # of functions at top level.
+*79.6028412921 AnalysisConsumer - The % of reachable basic blocks.
+*237 AnalysisConsumer - The maximum number of basic blocks in a function.
+*118288 CoreEngine       - The # of paths explored by the analyzer.
+*42146586 CoreEngine       - The # of steps executed.
+*157039 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
+*0 ExprEngine       - The # of aborted paths due to reaching the maximum block count in an inlined function
+*9688235 ExprEngine       - The # of times RemoveDeadBindings is called
+*1048331 ExprEngine       - The # of times we inlined a call
+*2098 ExprEngine       - The # of times we re-evaluated a call without inlining
 
 ### XTU
 * 75445 AnalysisConsumer - The # of basic blocks in the analyzed functions.
