@@ -2,6 +2,96 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 
 # Statistics:
 
+## xerces-c-3.1.4 timing:
+(on Intel Xeon X5650 @2.6GHz 16 cores, 32G RAM)
+
+### build step
+    time ../clang/tools/xtu-build-new/xtu-build.py -b buildlog.json -j16 --clang-path ../build_reldeb/bin/
+    real    0m18.307s
+    user    3m0.376s
+    sys     0m17.560s
+
+### buildgraph step
+    time ../clang/tools/xtu-build-new/xtu-build-graph.py -b buildlog.json -o buildgraph.json
+    real    0m2.803s
+    user    0m2.640s
+    sys     0m0.124s
+
+### analyze step XTU
+    time ../clang/tools/xtu-build-new/xtu-analyze.py -b buildlog.json -g buildgraph.json -j16 --clang-path ../build_reldeb/bin/ --analyze-cc-path ../clang/tools/scan-build-py/bin/
+    --- Total running time: 165.25s
+    ----- self time for 0.12s (0%)
+    ----- using 1 processes for 48.22s (29%)
+    ----- using 2 processes for 30.99s (19%)
+    ----- using 3 processes for 20.86s (13%)
+    ----- using 4 processes for 11.57s (7%)
+    ----- using 5 processes for 6.48s (4%)
+    ----- using 6 processes for 7.09s (4%)
+    ----- using 7 processes for 5.71s (3%)
+    ----- using 8 processes for 5.30s (3%)
+    ----- using 9 processes for 1.98s (1%)
+    ----- using 10 processes for 1.15s (1%)
+    ----- using 11 processes for 2.41s (1%)
+    ----- using 12 processes for 2.59s (2%)
+    ----- using 13 processes for 1.61s (1%)
+    ----- using 14 processes for 0.87s (1%)
+    ----- using 15 processes for 1.99s (1%)
+    ----- using 16 processes for 16.31s (10%)
+    real    2m45.298s
+    user    12m9.964s
+    sys     0m42.800s
+    24 warnings found
+
+### analyze step novisit-XTU
+    time ../clang/tools/xtu-build-new/xtu-analyze.py -b buildlog.json -j16 --clang-path ../build_reldeb/bin/ --analyze-cc-path ../clang/tools/scan-build-py/bin/ --reanalyze-xtu-visited
+    --- Total running time: 139.90s
+    ----- self time for 0.11s (0%)
+    ----- using 1 processes for 11.45s (8%)
+    ----- using 2 processes for 3.93s (3%)
+    ----- using 3 processes for 5.48s (4%)
+    ----- using 4 processes for 5.14s (4%)
+    ----- using 5 processes for 0.46s (0%)
+    ----- using 6 processes for 0.60s (0%)
+    ----- using 7 processes for 0.64s (0%)
+    ----- using 8 processes for 0.58s (0%)
+    ----- using 9 processes for 0.52s (0%)
+    ----- using 10 processes for 0.15s (0%)
+    ----- using 11 processes for 0.17s (0%)
+    ----- using 12 processes for 0.32s (0%)
+    ----- using 13 processes for 0.11s (0%)
+    ----- using 14 processes for 0.35s (0%)
+    ----- using 15 processes for 0.21s (0%)
+    ----- using 16 processes for 109.68s (78%)
+    real    2m19.946s
+    user    29m19.904s
+    sys     0m58.952s
+    44 warnings found
+
+### analyze step no-XTU
+    time ../clang/tools/xtu-build-new/xtu-analyze.py -b buildlog.json -j16 --clang-path ../build_reldeb/bin/ --analyze-cc-path ../clang/tools/scan-build-py/bin/ --no-xtu
+    --- Total running time: 139.88s
+    ----- self time for 0.11s (0%)
+    ----- using 1 processes for 0.58s (0%)
+    ----- using 2 processes for 14.19s (10%)
+    ----- using 3 processes for 4.40s (3%)
+    ----- using 4 processes for 4.10s (3%)
+    ----- using 5 processes for 2.02s (1%)
+    ----- using 6 processes for 1.45s (1%)
+    ----- using 7 processes for 0.05s (0%)
+    ----- using 8 processes for 0.35s (0%)
+    ----- using 9 processes for 0.65s (0%)
+    ----- using 10 processes for 0.40s (0%)
+    ----- using 11 processes for 0.07s (0%)
+    ----- using 12 processes for 0.13s (0%)
+    ----- using 13 processes for 0.58s (0%)
+    ----- using 14 processes for 0.10s (0%)
+    ----- using 15 processes for 0.19s (0%)
+    ----- using 16 processes for 110.49s (79%)
+    real    2m19.927s
+    user    29m39.644s
+    sys     1m2.432s
+    44 warnings found
+
 ## Xerces:
 ### Non-XTU
 * 76765 AnalysisConsumer - The # of basic blocks in the analyzed functions.
