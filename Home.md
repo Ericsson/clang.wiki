@@ -107,10 +107,11 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 * 9688235 ExprEngine       - The # of times RemoveDeadBindings is called
 * 1048331 ExprEngine       - The # of times we inlined a call
 * 2098 ExprEngine       - The # of times we re-evaluated a call without inlining
---- Total running time: 1156.44s
------ self time for 0.01s (0%)
------ using 1 processes for 593.70s (51%)
------ using 16 processes for 467.95s (40%)
+
+### normal check time statistics
+    --- Total running time: 1156.44s
+    ----- using 1 processes for 593.70s (51%)
+    ----- using 16 processes for 467.95s (40%)
 
 ### XTU
 * 75445 AnalysisConsumer - The # of basic blocks in the analyzed functions.
@@ -125,11 +126,12 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 * 9363259 ExprEngine       - The # of times RemoveDeadBindings is called
 * 1007742 ExprEngine       - The # of times we inlined a call
 * 2095 ExprEngine       - The # of times we re-evaluated a call without inlining
---- Total running time: 3231.16s
------ self time for 0.10s (0%)
------ using 1 processes for 1914.47s (59%)
------ using 2 processes for 658.55s (20%)
------ using 3 processes for 447.37s (14%)
+
+### XTU time statistics
+    --- Total running time: 3231.16s
+    ----- using 1 processes for 1914.47s (59%)
+    ----- using 2 processes for 658.55s (20%)
+    ----- using 3 processes for 447.37s (14%)
 
 ### XTU novisit
 * 76727 AnalysisConsumer - The # of basic blocks in the analyzed functions.
@@ -144,7 +146,8 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 * 9576415 ExprEngine       - The # of times RemoveDeadBindings is called
 * 1036426 ExprEngine       - The # of times we inlined a call
 * 2100 ExprEngine       - The # of times we re-evaluated a call without inlining
---- Total running time: 1154.80s
------ self time for 0.05s (0%)
------ using 1 processes for 578.77s (50%)
------ using 16 processes for 474.25s (41%)
+
+### XTU novisit time statistics
+    --- Total running time: 1154.80s
+    ----- using 1 processes for 578.77s (50%)
+    ----- using 16 processes for 474.25s (41%)
