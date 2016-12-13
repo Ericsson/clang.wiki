@@ -107,6 +107,10 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 * 9688235 ExprEngine       - The # of times RemoveDeadBindings is called
 * 1048331 ExprEngine       - The # of times we inlined a call
 * 2098 ExprEngine       - The # of times we re-evaluated a call without inlining
+--- Total running time: 1156.44s
+----- self time for 0.01s (0%)
+----- using 1 processes for 593.70s (51%)
+----- using 16 processes for 467.95s (40%)
 
 ### XTU
 * 75445 AnalysisConsumer - The # of basic blocks in the analyzed functions.
@@ -121,6 +125,11 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 * 9363259 ExprEngine       - The # of times RemoveDeadBindings is called
 * 1007742 ExprEngine       - The # of times we inlined a call
 * 2095 ExprEngine       - The # of times we re-evaluated a call without inlining
+--- Total running time: 3231.16s
+----- self time for 0.10s (0%)
+----- using 1 processes for 1914.47s (59%)
+----- using 2 processes for 658.55s (20%)
+----- using 3 processes for 447.37s (14%)
 
 ### XTU novisit
 * 76727 AnalysisConsumer - The # of basic blocks in the analyzed functions.
@@ -135,43 +144,7 @@ Welcome to the XTU CLang StaticAnalyzer wiki!
 * 9576415 ExprEngine       - The # of times RemoveDeadBindings is called
 * 1036426 ExprEngine       - The # of times we inlined a call
 * 2100 ExprEngine       - The # of times we re-evaluated a call without inlining
-
-## VI:
-### Non-XTU
-* 7809 AnalysisConsumer - The # of basic blocks in the analyzed functions.
-* 195 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
-* 458 AnalysisConsumer - The # of functions at top level.
-* 73.9488636364 AnalysisConsumer - The % of reachable basic blocks.
-* 355 AnalysisConsumer - The maximum number of basic blocks in a function.
-* 12941 CoreEngine       - The # of paths explored by the analyzer.
-* 6260709 CoreEngine       - The # of steps executed.
-* 46447 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
-* 1276540 ExprEngine       - The # of times RemoveDeadBindings is called
-* 20181 ExprEngine       - The # of times we inlined a call
-* 112 ExprEngine       - The # of times we re-evaluated a call without inlining
-
-### XTU 
-* 1888 AnalysisConsumer - The # of basic blocks in the analyzed functions.
-* 36 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
-* 95 AnalysisConsumer - The # of functions at top level.
-* 74.213836478 AnalysisConsumer - The % of reachable basic blocks.
-* 212 AnalysisConsumer - The maximum number of basic blocks in a function.
-* 1718 CoreEngine       - The # of paths explored by the analyzer.
-* 1877562 CoreEngine       - The # of steps executed.
-* 11108 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
-* 338701 ExprEngine       - The # of times RemoveDeadBindings is called
-* 8116 ExprEngine       - The # of times we inlined a call
-* 30 ExprEngine       - The # of times we re-evaluated a call without inlining
-
-### XTU novisit
-* 1970 AnalysisConsumer - The # of basic blocks in the analyzed functions.
-* 39 AnalysisConsumer - The # of functions and blocks analyzed (as top level with inlining turned on).
-* 95 AnalysisConsumer - The # of functions at top level.
-* 74.7628083491 AnalysisConsumer - The % of reachable basic blocks.
-* 212 AnalysisConsumer - The maximum number of basic blocks in a function.
-* 1776 CoreEngine       - The # of paths explored by the analyzer.
-* 1941745 CoreEngine       - The # of steps executed.
-* 12256 ExprEngine       - The # of aborted paths due to reaching the maximum block count in a top level function
-* 346954 ExprEngine       - The # of times RemoveDeadBindings is called
-* 8094 ExprEngine       - The # of times we inlined a call
-* 31 ExprEngine       - The # of times we re-evaluated a call without inlining
+--- Total running time: 1154.80s
+----- self time for 0.05s (0%)
+----- using 1 processes for 578.77s (50%)
+----- using 16 processes for 474.25s (41%)
