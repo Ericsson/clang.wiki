@@ -6,9 +6,11 @@ Two pass analysis.
 # Results on Open source projects
 In table form we show analysis results on C/C++ projects where the proto successfully runs on at least 70% of the files.
 I propose the following table structure.
+
 |Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
 |---|---|---|---|---|---|---|---|---|---|
 |FFMpeg| 151 (core.*(120), unix.malloc(31)| 55| 1409 files | 198 files |?|?|?|
+
 # Remainign problems to work on
 AST Importer problems
 What to do with too long paths?
