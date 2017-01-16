@@ -6,11 +6,11 @@ http://md-mtas2.tsp.eth.ericsson.se:4999/#run=6
 http://md-mtas2.tsp.eth.ericsson.se:4999/#run=5
 
 ###Summary
-| New findings | 151 | 
-| Disappeared findings | 5 5|
-| files failed to analyze| 195 | 
-| Successfully analyzed | 1409 files |
-| failed to analyze | 198 files |
+ | New findings | 151 | 
+ | Disappeared findings | 5 5|
+ | files failed to analyze| 195 | 
+ | Successfully analyzed | 1409 files |
+ | failed to analyze | 198 files |
 
 Most important true positives found with XTU
 
