@@ -7,7 +7,7 @@ http://md-mtas2.tsp.eth.ericsson.se:4999/#run=5
 
 ###Summary
 
-|Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average BugPathLength|
+|Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
 |---|---|---|---|---|---|---|---|
 |FFMpeg| 151 (core.*(120), unix.malloc(31)| 55| 1409 files | 198 files |?|?|?|
 
