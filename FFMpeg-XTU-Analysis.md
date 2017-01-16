@@ -16,4 +16,12 @@ http://md-mtas2.tsp.eth.ericsson.se:4999/#run=5
 Most important true positives found with XTU
 
 1. Called function pointer is null http://md-mtas2.tsp.eth.ericsson.se:4999/#baseline=6&newcheck=5&report=55
-2. 
+2. Memory leak (unix.malloc) http://md-mtas2.tsp.eth.ericsson.se:4999/#baseline=6&newcheck=5&report=34
+3. Memory Leak: http://md-mtas2.tsp.eth.ericsson.se:4999/#baseline=6&newcheck=5&report=56
+4. 
+
+false positives
+1. Memory leak http://md-mtas2.tsp.eth.ericsson.se:4999/#baseline=6&newcheck=5&report=56 ??
+2. core.nulldereference http://md-mtas2.tsp.eth.ericsson.se:4999/#baseline=6&newcheck=5&report=116 ??
+3. 
+
