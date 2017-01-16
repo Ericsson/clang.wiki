@@ -8,7 +8,7 @@ http://md-mtas2.tsp.eth.ericsson.se:4999/#run=5
 ###Summary
 
 |Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze |  
-|--|--|--|--|--|  
+|---|---|---|---|---|  
 |FFMpeg| 151| 55| 1409 files | 198 files |  
 
 
