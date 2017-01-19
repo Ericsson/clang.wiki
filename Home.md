@@ -14,7 +14,7 @@ In this project we are working on a method which enables CTU analysis by inlinin
 To perform the analysis we need to run clang on the whole source code two times.
 
 **1st pass:**
-We generate the AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU into a so called __preanalyze-dir directory. We collect the mangled name and location of all externally linkable functions into a text file (externalFnMap.txt).
+We generate the AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU into a temporary directory called _preanalyze-dir_. We collect the mangled name and location of all externally linkable functions into a text file (externalFnMap.txt).
 
 **2nd pass:**
 We run the Clang Static Analysis for all translation units, and when during inlining an externally defined function is reached, we lookup the definition of that function in the corresponding ast file (based on the info in externalFnMap.txt) and import the function definition into the caller's context using the ASTImpoter library.
