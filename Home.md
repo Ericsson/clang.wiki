@@ -10,6 +10,10 @@ Today Clang SA can perform (context-sensitive) inter-procedural analysis by ''in
 
 In this project we are working on a method which enables CTU analysis by inlining external function definitions using clang's existing ASTImporter(see http://clang.llvm.org/doxygen/classclang_1_1ASTImporter.html) functionality.
 
+### 2-pass analysis
+In the first pass we generate the AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU into a so called __preanalyze-dir directory. We collect the mangled name and location of all externally linkable functions into a text file (externalFnMap.txt).
+
+In the second pass we run the Clang Static Analysis for all translation units, and when during inlining an externally defined function is reached, we lookup the definition of that function in the corresponding ast file (based on the info in externalFnMap.txt) and import the function definition into the caller's context using the ASTImpoter library.
 
 ## Credits
 
