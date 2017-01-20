@@ -1,5 +1,22 @@
-Welcome to the XTU CLang StaticAnalyzer wiki!
+### Baseline:
+without xtu - clang 4.0
 
+
+### with XTU - clang 4.0
+
+
+###Summary
+
+|Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
+|---|---|---|---|---|---|---|---|---|---|
+|Xerces| || 1409 files | 198 files |?|368s(2nd phase)+|?|
+
+
+### True positives
+
+### False positives
+
+--------------OUTDATED!!!----------------------
 # Statistics:
 
 ## xerces-c-3.1.4 timing:
