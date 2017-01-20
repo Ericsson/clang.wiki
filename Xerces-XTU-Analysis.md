@@ -9,7 +9,7 @@ without xtu - clang 4.0
 
 |Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
 |---|---|---|---|---|---|---|---|---|---|
-|Xerces| || 125files | 506 files |?|240(1st phase)+368s(2nd phase)|1349s|
+|Xerces|0|44| 125files | 506 files |?|240(1st phase)+368s(2nd phase)|1349s|
 
 
 ### True positives
