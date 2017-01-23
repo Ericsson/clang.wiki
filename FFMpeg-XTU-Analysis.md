@@ -22,6 +22,11 @@
 8. unix.malloc use of memory after freed http://md-mtas2.tsp.eth.ericsson.se:4999/#baseline=6&newcheck=5&report=99
 9. `core.NullDereference` http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=699
   * If `oformat->priv_data_size` is `0`, we deref. a proper nullptr at the assignment. :heavy_check_mark:
+10. `core.uninitialized.Branch` -- multiple occurences of the same error
+  * http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=575
+  * http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=688
+  * http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=797
+  * The `end:` "destructor" path does not differentiate on how much "init" steps were successful and always call every "destructor", thus in this case, if no codec is found, the garbade `&(AVFrame*)` is passed.
 
 ## :negative_squared_cross_mark: False positives
 
