@@ -28,7 +28,7 @@ http://cc.elte.hu/
 
 ## Credits
 
-This work is based on earlier work of Aleksei Sidorin <a.sidorin@samsung.com> et al.
+This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al.
 
 
 
