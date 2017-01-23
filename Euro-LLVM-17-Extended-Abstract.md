@@ -21,10 +21,11 @@ We run the Clang Static Analysis for all translation units, and when during inli
 |---|---|---|---|---|---|---|---|---|---|
 |FFMpeg| 151 (core.*(120), unix.malloc(31)| 55| 1409 files | 198 files |?|?|?|
 
-# Remainign problems to work on
+# Remaining problems to work on
+
 * AST Importer problems
 * What to do with too long paths?
-* Do we loose true positives and coverage?
+* Do we lose true positives and coverage?
 * Performance issues
 
 # References
@@ -33,10 +34,10 @@ We run the Clang Static Analysis for all translation units, and when during inli
 
 
 
-# TODO: possible points to include
+# TODO: Possible points to include
 
 * CTU is great to test the ASTImporter. We found bugs where the AST is imported successfully but the resulting AST is not correct (assertion fails triggered by the analyzer, due to faulty import).
-* Uniqueing needs to be done between different TUs.
+* Uniquing needs to be done between different TUs.
 * The size of the dumped ASTs. The possibility to improve the situation.
 * Possible problems with the coverage. The plan to measure it. Different strategy to build the exploded graph?
 
