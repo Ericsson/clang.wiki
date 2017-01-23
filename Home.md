@@ -2,7 +2,7 @@
 
 ## Motivation
 
-The goal of this project is to improve clang static analyzer to be able to detect bugs that span multiple translation units (TU). 
+The goal of this project is to improve clang static analyzer to be able to detect bugs that span across multiple translation units (TU). 
 
 Today Clang SA can perform (context-sensitive) inter-procedural analysis by ''inlining'' the called function into the callers context. This means that function parameters (including all constraints) are passed to the called function and the return value of the function is passed back to the caller. This works well for function calls within a translation unit, but when the symbolic execution reaches a function that is implemented in another TU, the analyzer engine handles it as ''unknown''.
 
