@@ -29,8 +29,12 @@ We run the Clang Static Analysis for all translation units, and when during inli
 * Performance issues
 
 # References
-* Link to CodeChecker analysis results on open source projects.
-* Link to Aleksei and Artems work.
+* Cross-TU Analysis results on open source projects: http://cc.elte.hu/
+* Artem Dergachev, Aleksei Sidorin Cross TU Analysis for Clang 3.4 http://lists.llvm.org/pipermail/cfe-dev/2015-October/045730.html
+
+
+## Credits
+This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al. See http://lists.llvm.org/pipermail/cfe-dev/2015-October/045730.html
 
 
 
