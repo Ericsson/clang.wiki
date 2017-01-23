@@ -27,3 +27,12 @@ Clang Static Analyzer is executed for all translation units., and when during in
 # References
 * Link to CodeChecker analysis results on open source projects.
 
+
+
+# TODO: possible points to include
+
+* CTU is great to test the ASTImporter. We found bugs where the AST is imported successfully but the resulting AST is not correct (assertion fails triggered by the analyzer, due to faulty import).
+* Uniqueing needs to be done between different TUs.
+* The size of the dumped ASTs. The possibility to improve the situation.
+* Possible problems with the coverage. The plan to measure it. Different strategy to build the exploded graph?
+
