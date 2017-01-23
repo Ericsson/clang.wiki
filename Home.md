@@ -19,6 +19,11 @@ We generate the AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org
 **2nd pass:**
 We run the Clang Static Analysis for all translation units, and when during inlining an externally defined function is reached, we lookup the definition of that function in the corresponding ast file (based on the info in externalFnMap.txt) and import the function definition into the caller's context using the ASTImpoter library.
 
+## Results
+
+We have run comparative analysis on several open source projects: openssl, ffmpeg, git, xerces, tmux.
+http://cc.elte.hu/
+
 ## Credits
 
 This work is based on earlier work of Aleksei Sidorin <a.sidorin@samsung.com> et al.
