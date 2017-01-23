@@ -27,6 +27,7 @@
   * http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=688
   * http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=797
   * The `end:` "destructor" path does not differentiate on how much "init" steps were successful and always call every "destructor", thus in this case, if no codec is found, the garbade `&(AVFrame*)` is passed.
+11. `core.DivisionByZero` http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=607
 
 ## :negative_squared_cross_mark: False positives
 
