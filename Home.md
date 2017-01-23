@@ -30,5 +30,8 @@ http://cc.elte.hu/
 
 This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al. See http://lists.llvm.org/pipermail/cfe-dev/2015-October/045730.html
 
+## TODO: possible points to include
 
+* CTU is great to test the ASTImporter. We found bugs where the AST is imported successfully but the resulting AST is not correct (assertion fails triggered by the analyzer, due to faulty import).
+* Uniqueing needs to be done between different TUs.
 
