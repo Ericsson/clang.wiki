@@ -1,11 +1,17 @@
 # Motivation
-Clang Static Analyzer could find bugs that traverse through multiple translation units.
+The goal of this project is to improve clang static analyzer to be able to detect bugs that span multiple translation units (TU). 
+
+Today Clang SA can perform (context-sensitive) inter-procedural analysis by ''inlining'' the called function into the callers context. This means that function parameters (including all constraints) are passed to the called function and the return value of the function is passed back to the caller. This works well for function calls within a translation unit, but when the symbolic execution reaches a function that is implemented in another TU, the analyzer engine handles it as ''unknown''.
+
 # Description of the CTU prototype
-* Current prototype is based on the ASTImporter and on the Samsung's earlier prototype and works with clang 4.0.
-* Two pass analysis.
-# Results on Open source projects
-In table form we show analysis results on C/C++ projects where the proto successfully runs on at least 70% of the files.
-I propose the following table structure.
+The project is analyzed in two stages.
+
+**1st pass:**
+First, the AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU is generated into a temporary directory called _preanalyze-dir_. Then the mangled name and location of all externally linkable function is collected into a text file (externalFnMap.txt). This file will be used as a map to look up definition of ''extrnal'' functions. 
+
+**2nd pass:**
+Clang Static Analyzer is executed for all translation units., and when during inlining an externally defined function is reached, we lookup the definition of that function in the corresponding AST file (based on the info in externalFnMap.txt) and import the function definition into the caller's context using the ASTImpoter library.
+
 
 # Results on Open Source projects
 |Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
