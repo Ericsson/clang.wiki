@@ -21,10 +21,9 @@ We run the Clang Static Analysis for all translation units, and when during inli
 
 ## Results
 
-We have run comparative analysis on several open source projects: openssl, ffmpeg, git, xerces, tmux.
-We several additional bugs compared to the non-xtu analysis case.
+We have run comparative analysis on several open source projects: openssl, ffmpeg, git, xerces, tmux, etc.
+We found several additional bugs compared to the non-xtu analysis case.
 
-See
 http://cc.elte.hu/
 
 ## Credits
