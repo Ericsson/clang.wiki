@@ -28,7 +28,7 @@ http://cc.elte.hu/
 
 ## Credits
 
-This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al.
+This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al. See http://lists.llvm.org/pipermail/cfe-dev/2015-October/045730.html
 
 
 
