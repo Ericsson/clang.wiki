@@ -11,10 +11,11 @@ In this project we are working on a method which enables CTU analysis by inlinin
 To perform the analysis we need to run clang on the whole source code two times.
 
 **1st pass:**
-We generate the AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU into a temporary directory called _preanalyze-dir_. We collect the mangled name and location of all externally linkable functions into a text file (externalFnMap.txt).
+The first analysis phase generates 3 important outputs: AST dump of all Tranlsation units, a map file for functions with external linkage, the global call flow graph.
+The AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU is generated into a temporary directory called _preanalyze-dir_. The mangled name and location of all externally linkable functions are collected into a text file (externalFnMap.txt). The global call graph of the program is stored in a file called (cfg.txt).
 
 **2nd pass:**
-We run the Clang Static Analysis for all translation units, and when during inlining an externally defined function is reached, we lookup the definition of that function in the corresponding ast file (based on the info in externalFnMap.txt) and import the function definition into the caller's context using the ASTImpoter library.
+The Clang Static Analyzer is run for all translation units. When during the analysis a TU external function is reached, the definition of that function is looked up from externalFnMap.txt (based on the info in externalFnMap.txt) and import the function definition into the caller's context using the ASTImpoter library.
 
 # Results on Open Source projects
 |Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
