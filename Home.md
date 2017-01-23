@@ -8,7 +8,7 @@ Today Clang SA can perform (context-sensitive) inter-procedural analysis by ''in
 
 ## Approach
 
-In this project we are working on a method which enables CTU analysis by inlining external function definitions using clang's existing ASTImporter(see http://clang.llvm.org/doxygen/classclang_1_1ASTImporter.html) functionality.
+In this project we are working on a method which enables CTU analysis by inlining external function definitions using clang's existing ASTImporter (see http://clang.llvm.org/doxygen/classclang_1_1ASTImporter.html) functionality.
 
 ### 2-pass analysis
 To perform the analysis we need to run clang on the whole source code two times.
