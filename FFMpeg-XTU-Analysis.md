@@ -41,4 +41,4 @@
   * In line `2466`, `pb` is initialised, after which this `pb` is contained in the ptr `s->pb`. `avio_read()` is called with this `s->pb` in line `2293` (which still exists and points to valid memory), though the checker says it (`s` in the function, which got `s->pb` as argument) is garbage.
 6. `core.DivisionByZero` http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=572
   * _Assuming `gcd` is 0_ is pretty much impossible for rational numbers.
-  * **NOTE!** `av_gcd()` returns undefined behaviour if we query `gcd( [<= 0], [<= 0])` but in this context, these are positive integers... (sampling rations, frame-per-sec, etc.)
+  * **NOTE!** `av_gcd()` has undefined behaviour if we query `gcd( [<= 0], [<= 0])` but in this context, these are positive integers... (sampling ratios, frame-per-sec, etc.)
