@@ -29,6 +29,7 @@ We run the Clang Static Analysis for all translation units, and when during inli
 
 # References
 * Link to CodeChecker analysis results on open source projects.
+* Link to Aleksei and Artems work.
 
 
 
