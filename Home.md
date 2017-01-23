@@ -35,4 +35,6 @@ This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al. S
 * CTU is great to test the ASTImporter. We found bugs where the AST is imported successfully but the resulting AST is not correct (assertion fails triggered by the analyzer, due to faulty import).
 * Uniqueing needs to be done between different TUs.
 * The size of the dumped ASTs. The possibility to improve the situation.
+* Possible problems with the coverage. The plan to measure it. Different strategy to build the exploded graph?
+* Problems with the ASTImporter.
 
