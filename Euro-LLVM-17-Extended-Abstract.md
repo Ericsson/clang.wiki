@@ -1,17 +1,20 @@
-# Motivation
-The goal of this project is to improve clang static analyzer to be able to detect bugs that span multiple translation units (TU). 
+## Motivation
 
-Today Clang SA can perform (context-sensitive) inter-procedural analysis by ''inlining'' the called function into the callers context. This means that function parameters (including all constraints) are passed to the called function and the return value of the function is passed back to the caller. This works well for function calls within a translation unit, but when the symbolic execution reaches a function that is implemented in another TU, the analyzer engine handles it as ''unknown''.
+The goal of this project is to improve clang static analyzer to be able to detect bugs that span across multiple translation units (TU). 
+
+Today Clang SA can perform (context-sensitive) inter-procedural analysis by ''inlining'' the called function into the callers context. This means that function parameters (including all constraints) are passed to the called function and the return value of the function is passed back to the caller. This works well for function calls within a translation unit, but when the symbolic execution reaches a function that is implemented in another TU, the analyzer engine evaluates it conservatively.
 
 # Description of the CTU prototype
-The project is analyzed in two stages.
+In this project we are working on a method which enables CTU analysis by inlining external function definitions using clang's existing ASTImporter (see http://clang.llvm.org/doxygen/classclang_1_1ASTImporter.html) functionality.
+
+## 2-pass analysis
+To perform the analysis we need to run clang on the whole source code two times.
 
 **1st pass:**
-First, the AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU is generated into a temporary directory called _preanalyze-dir_. Then the mangled name and location of all externally linkable function is collected into a text file (externalFnMap.txt). This file will be used as a map to look up definition of ''extrnal'' functions. 
+We generate the AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU into a temporary directory called _preanalyze-dir_. We collect the mangled name and location of all externally linkable functions into a text file (externalFnMap.txt).
 
 **2nd pass:**
-Clang Static Analyzer is executed for all translation units., and when during inlining an externally defined function is reached, we lookup the definition of that function in the corresponding AST file (based on the info in externalFnMap.txt) and import the function definition into the caller's context using the ASTImpoter library.
-
+We run the Clang Static Analysis for all translation units, and when during inlining an externally defined function is reached, we lookup the definition of that function in the corresponding ast file (based on the info in externalFnMap.txt) and import the function definition into the caller's context using the ASTImpoter library.
 
 # Results on Open Source projects
 |Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
