@@ -14,7 +14,9 @@ http://cc.elte.hu:8080/#run=58
 
 
 Number of new true positives: 1
+
 http://cc.elte.hu:8080/#baseline=57&newcheck=58&report=5875
+
 Number of new false positives: 3 different
 
 http://cc.elte.hu:8080/#baseline=57&newcheck=58&report=5879
