@@ -14,10 +14,10 @@ To perform the analysis we need to run clang on the whole source code two times.
 
 **1st pass:**
 The first analysis phase generates 3 important outputs: AST dump of all Tranlsation units, a map file for functions with external linkage, the global call flow graph.
-The AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU is generated into a temporary directory called _preanalyze-dir_. The mangled name and location of all externally linkable functions are collected into a text file (externalFnMap.txt). The global call graph of the program is stored in a file called (cfg.txt).
+The AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU is generated into a temporary directory called _preanalyze-dir_. The mangled name and location of all externally linkable functions are collected into the function definition index (externalFnMap.txt). The global call graph of the program is stored in a file called (cfg.txt).
 
 **2nd pass:**
-The Clang Static Analyzer is run for all translation units. When during the analysis a TU external function is reached, the definition of that function is looked up from externalFnMap.txt (based on the info in externalFnMap.txt) and import the function definition into the caller's context using the ASTImpoter library.
+The Clang Static Analyzer is run for all translation units. When during the analysis a TU external function is reached, the location of the definition of that function is looked up from in the function definition index and the definition is imported from the containing AST binary into the caller's context using the ASTImpoter library.
 
 # Results on Open Source projects
 |Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
@@ -26,21 +26,14 @@ The Clang Static Analyzer is run for all translation units. When during the anal
 
 # Remaining problems to work on
 
-* AST Importer problems
+* CTU is great to test the ASTImporter. We found bugs where the AST is imported successfully but the resulting AST is not correct (assertion fails triggered by the analyzer, due to faulty import).
+* Uniquing needs to be done between different TUs.
 * What to do with too long paths?
-* Do we lose true positives and coverage?
-* Performance issues
+* Do we lose true positives and coverage? We plan to measure coverage. Different strategy to build the exploded graph?
+* The size of the dumped ASTs. The possibility to improve the situation.
 
 ## Credits
 This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al. See http://lists.llvm.org/pipermail/cfe-dev/2015-October/045730.html
-
-# TODO: Possible points to include
-
-* CTU is great to test the ASTImporter. We found bugs where the AST is imported successfully but the resulting AST is not correct (assertion fails triggered by the analyzer, due to faulty import).
-* Uniquing needs to be done between different TUs.
-* The size of the dumped ASTs. The possibility to improve the situation.
-* Possible problems with the coverage. The plan to measure it. Different strategy to build the exploded graph?
-
 
 # References
 [1] Cross-TU Analysis results on open source projects: http://cc.elte.hu/
