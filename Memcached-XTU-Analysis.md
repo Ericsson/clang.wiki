@@ -9,7 +9,7 @@ http://cc.elte.hu:8080/#run=4
 
 |Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
 |---|---|---|---|---|---|---|---|---|---|
-|Memcached| 3 (core.*(1), unix.malloc(1)| 15| 35 files | 0 files |26.91s|42.82s|7|20.13
+|Memcached| 3 (core.*(3))| 2| 35 files | 0 files |26.91s|42.82s|7|20.13
 
 
 
