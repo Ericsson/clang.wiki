@@ -7,10 +7,21 @@ http://md-mtas2.tsp.eth.ericsson.se:4999/#run=8
 
 ###Summary
 
-|Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
-|---|---|---|---|---|---|---|---|---|---|
-|VIM| 2| 77| 11 files | 56 files |?|?|?|
+|Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|vim| 52| 96 | 57 | 17 | 50 files | 12 files |89.13|162.55|9|11|17|15|
 
+
+|Checker ID                         | Number of new findings |
+|-----------------------------------|------------------------|
+_NOT FOUND_                          | 2       
+core.CallAndMessage                | 2       
+core.NonNullParamChecker           | 8       
+core.NullDereference               | 15      
+core.UndefinedBinaryOperatorResult | 4       
+core.uninitialized.Assign          | 1       
+core.uninitialized.Branch          | 1       
+unix.Malloc                        | 7       
 
 
 ### Most important true positives found with XTU
