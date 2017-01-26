@@ -7,9 +7,19 @@ http://cc.elte.hu:8080/#run=4
 
 ###Summary
 
-|Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
-|---|---|---|---|---|---|---|---|---|---|
-|Memcached| 3 (core.*(3))| 2| 35 files | 0 files |26.91s|42.82s|7|20.13
+|Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|Curl| 17| 30 | 14 | 3 | 35 files | 0 files |26.91|42.82|9.5|8|8.5|58|
+
+
+|Checker ID                         | Number of new findings |
+|-----------------------------------|------------------------|
+core.CallAndMessage       | 2       
+core.DivideZero           | 1       
+core.NonNullParamChecker  | 2       
+core.NullDereference      | 2            
+core.uninitialized.Assign | 3             
+unix.Malloc               | 4        
 
 
 
