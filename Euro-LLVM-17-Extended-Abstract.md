@@ -75,8 +75,8 @@ In general the analysis time (including both analysis passes) increased ~2 to ~2
 
 # Future work
 
-* The current CTU prototype is usable only for C projects. We experienced many crashes and asserts with the ASTImporter for C++ projects. 
-* Do we lose true positives and coverage? We plan to measure coverage and experiment with different strategies to build the exploded graph. One simple strategy might be to bound the number of file traversals.
+* The current CTU prototype is usable only for C projects. We experienced many crashes and asserts with the ASTImporter for C++ projects. ASTImporter needs to be improved to handle C++ language constructs better.
+* Do we lose true positives and coverage in the base file. We plan to measure coverage and experiment with different strategies to build the exploded graph. One simple strategy might be to bound the number of file traversals.
 * Flow based bug reports have a so-called uniqueing location that helps to differentiate them. This works for single TUs, but we would like to extend this to multiple TUs.
 * During the analysis, we need to store the dumped ASTs temporarily. We thought of ways decrease the disc allocation by compressing or more efficiently storing the AST dumps.
 
