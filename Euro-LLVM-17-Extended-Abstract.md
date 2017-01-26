@@ -19,6 +19,9 @@ The AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInt
 **2nd pass:**
 The Clang Static Analyzer is run for all translation units. When during the analysis a TU external function is reached, the location of the definition of that function is looked up from in the function definition index and the definition is imported from the containing AST binary into the caller's context using the ASTImpoter library.
 
+**Traversal of the the control flow graph**
+In the non-CTU analysis, functions that are not called from within the TU are analyzed first as ''top-level'' functions and all functions that are non-top-level are only analyzed in a call context (as they are called). In our CTU implementation, when analyzing a source file, we start the analysis from the same top-level functions as the original non-CTU method even if a given function is called from another TU (according to the global CFG). The reason for the choice of this strategy is that if the project contains test cases then library functions would only be analyzed with the concrete test values which would result in loss of generality of the analysis. 
+
 The source code of the prototype is available in this clang Github fork:
 https://github.com/dkrupp/clang/tree/ctu-master
 
@@ -56,11 +59,16 @@ See for example distribution of new findings for FFMPeg project:
 We expected that the bug path length of the new results will be longer than the results in the baseline, due to the long traversal of function calls into external source files. This assumption turned out to be true as the median of the bug path length of new bugs is 16 compared to the non-ctu case 7 (for ffmpeg). However in practice 16 long bug path are still manageable for programmers.
 
 
-Some of the results disappeared compared to the baseline analysis. We are still analyzing the result for this, but we primarily suspect two reasons:
+Some of the results disappeared compared to the baseline analysis. We are still investigating the reason for this, but we primarily suspect two reasons:
 
 1. The coverage of the analysis somewhat changed for the base file analyzed, because in some cases the analysis node budget is consumed by the traversal of long CTU paths instead of paths inside the base file. It must be noted that in the Non-CTU case the paths inside the base file have inherently imprecise assumptions about external functions.
 
-2. It is also possible that some of the findings disappeared compared the baseline because they were false positives as they were based on false assumptions about unknown external functions. However we think this is to a less extent as clang sa checkers are written conservatively to report less false positives.
+2. It is also possible that some of the findings disappeared compared the baseline because they were false positives as they were based on false assumptions about unknown external functions. However we think this is to a less extent as Clang SA checkers are written conservatively to report less false positives.
+
+Detailed analysis of the results can be found here
+* FFMpeg https://github.com/dkrupp/clang/wiki/FFMpeg-XTU-Analysis
+* TMUX: https://github.com/dkrupp/clang/wiki/TMUX-XTU-Analysis
+* CURL https://github.com/dkrupp/clang/wiki/Curl-XTU-Analysis
 
 **Performance**
 In general the analysis time (including both analysis passes) increased ~2 to ~2.5 times the baseline non-CTU analysis time on all analyzed projects. The increment is due to the first analysis phase and the extra effort of loading the definition of external function from the disc during the analysis. The measurements were performed on the same machine, on 16 CPU cores. The resource need of the new analysis is not dramatic and the solution is similarly scalable to multiple CPUs as the baseline, as all build actions are analyzed independently.
