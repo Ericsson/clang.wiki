@@ -23,13 +23,39 @@ The source code of the prototype is available in this clang Github fork:
 https://github.com/dkrupp/clang/tree/ctu-master
 
 # Results on Open Source projects
-We have analyzed many open source projects using CTU and found many new true positive reports.
+We have analyzed many open source projects (ffmpeg, tmux, curl, vim, postgresql...) using CTU and found many new true positive reports.
+
+In the following table we highlighted the most important findings from 3 C projects.
 
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 |FFMpeg| 339| 399 | 101| 41| 1555 files | 8 files |318|44+693|7|9|16|14|
 |TMux| 49| 77 | 29| 1 | 133 files | 0 files |39|4+75|16|16|17|6|
 |Curl| 7| 11| 4| 0 | 280 files | 13 files |32|6.5+54|1|1|12|n.a.|
+
+The measurements were taken using clang 4.0 as the baseline and the same clang 4.0 with the CTU patch. Only the by default enabled (stable) checkers were switched on.
+
+**Quality of new results** 
+The new analysis found significant number of new results on all projects. The number of findings increased by 17% to 50%. We examined the new findings in detail and most of them are true positive. According to our evaluation the CTU analysis did not introduce any new false positives (there was no precision loss at CTU boundary).
+
+------------------- Bugs grouped by checker ------------------
+--------------------------------------------------------------------------------------------
+Checker ID                         | Total # | Duplicate # (without 'first' find) | Unique #
+--------------------------------------------------------------------------------------------
+core.CallAndMessage                | 5       |                                    | 5       
+core.DivideZero                    | 5       |                                    | 5       
+core.NonNullParamChecker           | 36      | 24                                 | 12      
+core.NullDereference               | 19      | 1                                  | 18      
+core.UndefinedBinaryOperatorResult | 26      | 5                                  | 21      
+core.uninitialized.Assign          | 12      | 1                                  | 11      
+core.uninitialized.Branch          | 9       | 3                                  | 6       
+unix.Malloc                        | 29      | 6                                  | 23      
+--------------------------------------------------------------------------------------------
+
+
+
+**Performance**
+In general the analysis time (including both analysis passes) increased ~2 to ~2.5 times the baseline non-CTU analysis time on all analyzed projects. The increment is due to the first analysis phase and the extra effort of loading the definition of external function from the disc during the analysis. The measurements were performed on the same machine, on CPU cores.
 
 # Remaining problems to work on
 
