@@ -39,17 +39,16 @@ The measurements were taken using clang 4.0 as the baseline and the same clang 4
 The new analysis found significant number of new results on all projects. The number of findings increased by 17% to 50%. We examined the new findings in detail and most of them are true positive. According to our evaluation the CTU analysis did not introduce any new false positives (there was no precision loss at CTU boundary).
 
 
-Checker ID                         | Total # | Duplicate # (without 'first' find) | Unique #|
-|----------------------------------|---------|------------------------------------|---------|
-
-core.CallAndMessage                | 5       |                                    | 5 |      
-core.DivideZero                    | 5       |                                    | 5 |      
-core.NonNullParamChecker           | 36      | 24                                 | 12 |     
-core.NullDereference               | 19      | 1                                  | 18 |     
-core.UndefinedBinaryOperatorResult | 26      | 5                                  | 21 |     
-core.uninitialized.Assign          | 12      | 1                                  | 11 |     
-core.uninitialized.Branch          | 9       | 3                                  | 6  |     
-unix.Malloc                        | 29      | 6                                  | 23 |     
+|Checker ID                         | Total # |Unique #|
+|----------------------------------|--------- -------|
+|core.CallAndMessage                | 5       | 5 |      
+|core.DivideZero                    | 5       | 5 |      
+|core.NonNullParamChecker           | 36      | 12 |     
+|core.NullDereference               | 19      | 18 |     
+|core.UndefinedBinaryOperatorResult | 26      | 21 |     
+|core.uninitialized.Assign          | 12      | 11 |     
+|core.uninitialized.Branch          | 9       | 6  |     
+|unix.Malloc                        | 29      | 23 |     
 
 
 
