@@ -39,7 +39,9 @@ The measurements were taken using clang 4.0 as the baseline and the same clang 4
 The new analysis found significant number of new results on all projects. The number of findings increased by 17% to 50%. We examined the new findings in detail and most of them are true positive. According to our evaluation the CTU analysis did not introduce any new false positives (there was no precision loss at CTU boundary).
 
 The CTU analysis revealed many new bugs that require length symbolic analysis, such as memory leak problems (unix.Malloc), dereference of null pointers (core.NullDereference, core.NonNullParamChecker, core.CallAndMessage) and usage of uninitialized values (core.uninitialized.Assign, core.uninitialized.Branch,core.UndefinedBinaryOperatorResult). 
-See for example distribution of new findings for FFMPeg project.
+
+See for example distribution of new findings for FFMPeg project:
+
 |Checker ID                         | Number of new findings |
 |-----------------------------------|------------------------|
 |core.CallAndMessage                |  5 |      
@@ -76,3 +78,8 @@ This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al. S
 # References
 [1] Cross-TU Analysis results on open source projects: http://cc.elte.hu/
 [2] Artem Dergachev, Aleksei Sidorin Cross TU Analysis for Clang 3.4 http://lists.llvm.org/pipermail/cfe-dev/2015-October/045730.html
+[3] Ericsson CTU open source repository: https://github.com/dkrupp/clang/tree/ctu-master
+[4] FFMPeg project,  https://github.com/FFmpeg/FFmpeg
+[5] TMux project, https://github.com/tmux/tmux
+[6] CUrl project, https://github.com/curl/curl
+
