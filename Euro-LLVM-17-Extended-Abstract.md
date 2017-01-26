@@ -25,11 +25,11 @@ https://github.com/dkrupp/clang/tree/ctu-master
 # Results on Open Source projects
 We have analyzed many open source projects using CTU and found many new true positive reports.
 
-|Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)|Analysis Time XTU (1st Phase + 2nd Phase)|Median of bug path length (BPL) in baseline|Median of BPL XTU|Median of BPL of new findings|Median of BPL of disappeared fidings|
+|Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|FFMpeg| 339| 399 | 101| 41| 1555 files | 8 files |318s|44s+693s|7|9|16|14|
-|TMux| 49| 77 | 29| 1 | 1555 files | 0 files |?|?|?|?|?|?|
-|Curl| 49| 77 | 29| 1 | 1555 files | 0 files |?|?|?|?|?|?|
+|FFMpeg| 339| 399 | 101| 41| 1555 files | 8 files |318|44+693|7|9|16|14|
+|TMux| 49| 77 | 29| 1 | 133 files | 0 files |39|4+75|16|16|17|6|
+|Curl| 7| 11| 4| 0 | 280 files | 13 files |32|6.5+54|1|1|12|n.a.|
 
 # Remaining problems to work on
 
