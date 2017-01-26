@@ -7,9 +7,14 @@ without xtu - clang 4.0
 
 ###Summary
 
-|Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
-|---|---|---|---|---|---|---|---|---|---|
-|Xerces|0|44| 125files | 506 files |?|240(1st phase)+368s(2nd phase)|1349s|
+|Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|Xerces| 44| 3 | 0| 41| 124 files | 507 files |5.84|5.80|6|7|N/A|6|
+
+
+|Checker ID                         | Number of new findings |
+|-----------------------------------|------------------------|
+| Non-applicable                    | Non-applicable         |
 
 
 ### True positives
