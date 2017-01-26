@@ -9,7 +9,7 @@ http://cc.elte.hu:8080/#run=4
 
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|Curl| 17| 30 | 14 | 3 | 35 files | 0 files |26.91|42.82|9.5|8|8.5|58|
+|MemcacheD| 17| 30 | 14 | 3 | 35 files | 0 files |26.91|42.82|9.5|8|8.5|58|
 
 
 |Checker ID                         | Number of new findings |
