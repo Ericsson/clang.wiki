@@ -25,9 +25,9 @@ https://github.com/dkrupp/clang/tree/ctu-master
 # Results on Open Source projects
 We have analyzed many open source projects using CTU and found many new true positive reports.
 
-|Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|Average bug path length of new findings|
+|Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)|Analysis Time XTU (1st Phase + 2nd Phase)|Median of bug path length in baseline|Median of bug path length XTU|Median of bug path length of new findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|
-|FFMpeg| 339| 399 | 101| 41| 1555 files | 133 files |?|?|?|?|?|
+|FFMpeg| 339| 399 | 77| 41| 1555 files | 8 files |318s|44s+693s|7|9|16|
 |TMux| 49| 77 | 29| 1 | 1555 files | 0 files |?|?|?|?|?|
 |Curl| 49| 77 | 29| 1 | 1555 files | 0 files |?|?|?|?|?|
 
