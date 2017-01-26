@@ -40,7 +40,7 @@ The new analysis found significant number of new results on all projects. The nu
 
 
 |Checker ID                         | Total # |Unique #|
-|----------------------------------|--------- -------|
+|----------------------------------|---------|-------|
 |core.CallAndMessage                | 5       | 5 |      
 |core.DivideZero                    | 5       | 5 |      
 |core.NonNullParamChecker           | 36      | 12 |     
