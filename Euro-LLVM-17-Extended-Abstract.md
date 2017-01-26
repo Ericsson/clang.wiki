@@ -38,7 +38,8 @@ The measurements were taken using clang 4.0 as the baseline and the same clang 4
 **Quality of new results** 
 The new analysis found significant number of new results on all projects. The number of findings increased by 17% to 50%. We examined the new findings in detail and most of them are true positive. According to our evaluation the CTU analysis did not introduce any new false positives (there was no precision loss at CTU boundary).
 
-
+The CTU analysis revealed many new bugs that require length symbolic analysis, such as memory leak problems (unix.Malloc), dereference of null pointers (core.NullDereference, core.NonNullParamChecker, core.CallAndMessage) and usage of uninitialized values (core.uninitialized.Assign, core.uninitialized.Branch,core.UndefinedBinaryOperatorResult). 
+See for example distribution of new findings for FFMPeg project.
 |Checker ID                         | Number of new findings |
 |-----------------------------------|------------------------|
 |core.CallAndMessage                |  5 |      
@@ -50,8 +51,14 @@ The new analysis found significant number of new results on all projects. The nu
 |core.uninitialized.Branch          | 6  |     
 |unix.Malloc                        | 23 |     
 
+We expected that the bug path length of the new results will be longer than the results in the baseline, due to the long traversal of function calls into external source files. This assumption turned out to be true as the median of the bug path length of new bugs is 16 compared to the non-ctu case 7 (for ffmpeg). However in practice 16 long bug path are still manageable for programmers.
 
 
+Some of the results disappeared compared to the baseline analysis. We are still analyzing the result for this, but we primarily suspect two reasons:
+
+1. The coverage of the analysis somewhat changed for the base file analyzed, because in some cases the analysis node budget is consumed by the traversal of long CTU paths instead of paths inside the base file. It must be noted that in the Non-CTU case the paths inside the base file have inherently imprecise assumptions about external functions.
+
+???2. Some of the findings disappeared in the baseline because they were false positives as they were based on false assumptions abount unkown external functions.???
 
 **Performance**
 In general the analysis time (including both analysis passes) increased ~2 to ~2.5 times the baseline non-CTU analysis time on all analyzed projects. The increment is due to the first analysis phase and the extra effort of loading the definition of external function from the disc during the analysis. The measurements were performed on the same machine, on CPU cores.
