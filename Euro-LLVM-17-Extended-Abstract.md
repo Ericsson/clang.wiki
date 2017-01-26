@@ -65,7 +65,7 @@ Some of the results disappeared compared to the baseline analysis. We are still 
 
 2. It is also possible that some of the findings disappeared compared the baseline because they were false positives as they were based on false assumptions about unknown external functions. However we think this is to a less extent as Clang SA checkers are written conservatively to report less false positives.
 
-Detailed analysis of the results can be found here
+Detailed analysis of the results can be found on the following links
 * FFMpeg https://github.com/dkrupp/clang/wiki/FFMpeg-XTU-Analysis
 * TMUX: https://github.com/dkrupp/clang/wiki/TMUX-XTU-Analysis
 * CURL https://github.com/dkrupp/clang/wiki/Curl-XTU-Analysis
