@@ -4,11 +4,21 @@
 
 ## Summary
 
-|Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
-|---|---|---|---|---|---|---|---|---|---|
-|FFMpeg| 151 (core.*(120), unix.malloc(31)| 55| 1409 files | 198 files |?|?|?|
+|Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|FFMpeg| 339| 399 | 101| 41| 1555 files | 8 files |318|44+693|7|9|16|14|
 
 
+|Checker ID                         | Number of new findings |
+|-----------------------------------|------------------------|
+|core.CallAndMessage                |  5 |      
+|core.DivideZero                    | 5 |      
+|core.NonNullParamChecker           | 12 |     
+|core.NullDereference               | 18 |     
+|core.UndefinedBinaryOperatorResult | 21 |     
+|core.uninitialized.Assign          | 11 |     
+|core.uninitialized.Branch          | 6  |     
+|unix.Malloc                        | 23 |     
 
 ## :white_check_mark: Most important true positives found with XTU
 
