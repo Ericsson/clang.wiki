@@ -58,18 +58,17 @@ Some of the results disappeared compared to the baseline analysis. We are still 
 
 1. The coverage of the analysis somewhat changed for the base file analyzed, because in some cases the analysis node budget is consumed by the traversal of long CTU paths instead of paths inside the base file. It must be noted that in the Non-CTU case the paths inside the base file have inherently imprecise assumptions about external functions.
 
-???2. Some of the findings disappeared in the baseline because they were false positives as they were based on false assumptions abount unkown external functions.???
+2. It is also possible that some of the findings disappeared compared the baseline because they were false positives as they were based on false assumptions about unknown external functions. However we think this is to a less extent as clang sa checkers are written conservatively to report less false positives.
 
 **Performance**
 In general the analysis time (including both analysis passes) increased ~2 to ~2.5 times the baseline non-CTU analysis time on all analyzed projects. The increment is due to the first analysis phase and the extra effort of loading the definition of external function from the disc during the analysis. The measurements were performed on the same machine, on CPU cores.
 
-# Remaining problems to work on
+# Future work
 
-* CTU is great to test the ASTImporter. We found bugs where the AST is imported successfully but the resulting AST is not correct (assertion fails triggered by the analyzer, due to faulty import).
-* Uniquing needs to be done between different TUs.
-* What to do with too long paths?
-* Do we lose true positives and coverage? We plan to measure coverage. Different strategy to build the exploded graph?
-* The size of the dumped ASTs. The possibility to improve the situation.
+* The current CTU prototype is usable only for C projects. We experienced many crashes and asserts with the ASTImporter for C++ projects. 
+* Do we lose true positives and coverage? We plan to measure coverage and experiment with different strategies to build the exploded graph. One simple strategy might be to bound the number of file traversals.
+* Flow based bug reports have a so-called uniqueing location that helps to differentiate them. This works for single TUs, but we would like to extend this to multiple TUs.
+* During the analysis, we need to store the dumped ASTs temporarily. We thought of ways decrease the disc allocation by compressing or more efficiently storing the AST dumps.
 
 ## Credits
 This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al. See http://lists.llvm.org/pipermail/cfe-dev/2015-October/045730.html
