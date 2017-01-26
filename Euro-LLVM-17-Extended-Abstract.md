@@ -19,10 +19,16 @@ The AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInt
 **2nd pass:**
 The Clang Static Analyzer is run for all translation units. When during the analysis a TU external function is reached, the location of the definition of that function is looked up from in the function definition index and the definition is imported from the containing AST binary into the caller's context using the ASTImpoter library.
 
+The source code of the prototype is available in this clang Github fork:
+https://github.com/dkrupp/clang/tree/ctu-master
+
 # Results on Open Source projects
-|Analyzed project| New findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
+We have analyzed many open source projects using CTU and found many new true positive reports.
+
+|Analyzed project| All Non-CTU Findings|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (NonXTU)|Analysis Time XTU|Average bug path length in baseline|Average bug path length XTU|
 |---|---|---|---|---|---|---|---|---|---|
-|FFMpeg| 151 (core.*(120), unix.malloc(31)| 55| 1409 files | 198 files |?|?|?|
+|FFMpeg| 339| 399 | 101| 41| 1555 files | 133 files |?|?|?|
+|TMux| 49| 77 | 29| 1 | 1555 files | 0 files |?|?|?|
 
 # Remaining problems to work on
 
