@@ -11,7 +11,7 @@ In this project we are working on a method which enables CTU analysis by inlinin
 
 ## 2-pass analysis
 To perform the analysis we need to run clang on the whole source code two times.
-![Cross Translation Analysis Overview](http://cc.elte.hu/eurollvm17/ctu.png)
+![Cross Translation Analysis Overview](http://cc.elte.hu/eurollvm17/ctu.ng)
 **1st pass:**
 The first analysis phase generates 3 important outputs: AST dump of all Tranlsation units, a map file for functions with external linkage, the global call flow graph.
 The AST binary (using the clang -cc1 -emit-pch http://clang.llvm.org/docs/PCHInternals.html) of each TU is generated into a temporary directory called _preanalyze-dir_. The mangled name and location of all externally linkable functions are collected into the function definition index (externalFnMap.txt). The global call graph of the program is stored in a file called (cfg.txt).
