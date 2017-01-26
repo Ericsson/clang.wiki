@@ -77,9 +77,13 @@ This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al. S
 
 # References
 [1] Cross-TU Analysis results on open source projects: http://cc.elte.hu/
+
 [2] Artem Dergachev, Aleksei Sidorin Cross TU Analysis for Clang 3.4 http://lists.llvm.org/pipermail/cfe-dev/2015-October/045730.html
+
 [3] Ericsson CTU open source repository: https://github.com/dkrupp/clang/tree/ctu-master
 [4] FFMPeg project,  https://github.com/FFmpeg/FFmpeg
+
 [5] TMux project, https://github.com/tmux/tmux
+
 [6] CUrl project, https://github.com/curl/curl
 
