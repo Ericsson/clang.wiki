@@ -63,7 +63,7 @@ Some of the results disappeared compared to the baseline analysis. We are still 
 2. It is also possible that some of the findings disappeared compared the baseline because they were false positives as they were based on false assumptions about unknown external functions. However we think this is to a less extent as clang sa checkers are written conservatively to report less false positives.
 
 **Performance**
-In general the analysis time (including both analysis passes) increased ~2 to ~2.5 times the baseline non-CTU analysis time on all analyzed projects. The increment is due to the first analysis phase and the extra effort of loading the definition of external function from the disc during the analysis. The measurements were performed on the same machine, on CPU cores.
+In general the analysis time (including both analysis passes) increased ~2 to ~2.5 times the baseline non-CTU analysis time on all analyzed projects. The increment is due to the first analysis phase and the extra effort of loading the definition of external function from the disc during the analysis. The measurements were performed on the same machine, on 16 CPU cores. The resource need of the new analysis is not dramatic and the solution is similarly scalable to multiple CPUs as the baseline, as all build actions are analyzed independently.
 
 # Future work
 
