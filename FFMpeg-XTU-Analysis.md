@@ -1,8 +1,10 @@
-# [FFMpeg without XTU](http://cc.elte.hu:8080/#run=1) versus [FFMpeg with XTU](http://cc.elte.hu:8080/#run=2)
+# [FFMpeg without XTU](http://cc.elte.hu:8080/#run=83) versus [FFMpeg with XTU](http://cc.elte.hu:8080/#run=84)
 
 (Tested with Clang 4.0)
 
 ## Summary
+
+Bug numbers do not match those on the linked viewer. The reason behind this is that we used bug deduplication not yet committed into the CodeChecker codebase.
 
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
