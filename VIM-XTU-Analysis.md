@@ -1,15 +1,17 @@
 ### Baseline:
 VIM without xtu - clang 4.0
-http://md-mtas2.tsp.eth.ericsson.se:4999/#run=7
+http://cc.elte.hu:8080/#run=75
 
 ### VIM XTU with XTU - clang 4.0
-http://md-mtas2.tsp.eth.ericsson.se:4999/#run=8
+http://cc.elte.hu:8080/#run=76
 
 ###Summary
 
+Bug numbers do not match those on the linked viewer. The reason behind this is that we used bug deduplication not yet committed into the CodeChecker codebase.
+
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|vim| 52| 96 | 57 | 17 | 50 files | 12 files |89.13|162.55|9|11|17|15|
+|vim| 51| 74 | 40 | 17 | 50 files | 12 files |89.13|162.55|9|11|17|15|
 
 
 |Checker ID                         | Number of new findings |
