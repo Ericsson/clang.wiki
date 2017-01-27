@@ -1,15 +1,17 @@
 ### Baseline:
 Memcached without xtu - clang 4.0
-http://cc.elte.hu:8080/#run=3
+http://cc.elte.hu:8080/#run=61
 
 ### Memcached XTU with XTU - clang 4.0
-http://cc.elte.hu:8080/#run=4
+http://cc.elte.hu:8080/#run=62
 
 ###Summary
 
+Bug numbers do not match those on the linked viewer. The reason behind this is that we used bug deduplication not yet committed into the CodeChecker codebase.
+
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|MemcacheD| 17| 30 | 14 | 3 | 35 files | 0 files |26.91|42.82|9.5|8|8.5|58|
+|MemcacheD| 16| 27 | 14 | 3 | 35 files | 0 files |26.91|42.82|9.5|8|8.5|58|
 
 
 |Checker ID                         | Number of new findings |
