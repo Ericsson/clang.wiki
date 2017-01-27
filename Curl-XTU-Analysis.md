@@ -7,9 +7,11 @@ http://cc.elte.hu:8080/#run=58
 
 ###Summary
 
+Bug numbers do not match those on the linked viewer. The reason behind this is that we used bug deduplication not yet committed into the CodeChecker codebase.
+
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|Curl| 9| 19 | 10| 0| 280 files | 13 files |32.93|54.30|1|16|12|N/A|
+|Curl| 7| 11 | 4| 0| 280 files | 13 files |32.93|54.30|1|16|12|N/A|
 
 
 |Checker ID                         | Number of new findings |
