@@ -4,6 +4,7 @@
 * ASTReader/Writer do not serialize ASM statements properly. This can also be an issue with modules.
 * Expansion/Spelling locations are not properly imported, issues with diagnosing CTU results inside macro expandsions.
 * How to support incremental analysis in a cross TU setting? Check global call graph and calculate which TUs to recheck? It will no longer feel incremental that way!
+* Memory profiling
 
 ## Abstract
 
