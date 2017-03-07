@@ -1,8 +1,9 @@
 ## Additional ideas for the presentation
 * CTU is great for finding One Definition Rule violations! We found one in ffmpeg.
+* USR instead of mangled name?
 * ASTImporter is hard to test. How to validate all the AST invariants? Running static analyzer on the imported AST helps with that. Lots of asserts are checked in debug builds.
 * ASTReader/Writer do not serialize ASM statements properly. This can also be an issue with modules.
-* Expansion/Spelling locations are not properly imported, issues with diagnosing CTU results inside macro expandsions.
+* Expansion/Spelling locations are not properly imported, issues with diagnosing CTU results inside macro expansions.
 * How to support incremental analysis in a cross TU setting? Check global call graph and calculate which TUs to recheck? It will no longer feel incremental that way!
 * Memory profiling
 
