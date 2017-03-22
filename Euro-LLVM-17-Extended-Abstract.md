@@ -4,6 +4,7 @@
 * ASTImporter is hard to test. How to validate all the AST invariants? Running static analyzer on the imported AST helps with that. Lots of asserts are checked in debug builds.
 * Expansion/Spelling locations are not properly imported, issues with diagnosing CTU results inside macro expansions.
 * How to support incremental analysis in a cross TU setting? Check global call graph and calculate which TUs to recheck? It will no longer feel incremental that way!
+* Same bug on different paths amplified
 * Memory profiling
 
 ## Abstract
