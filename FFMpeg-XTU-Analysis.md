@@ -34,9 +34,9 @@ Bug numbers do not match those on the linked viewer. The reason behind this is t
 9. `core.NullDereference` http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=699
   * If `oformat->priv_data_size` is `0`, we deref. a proper nullptr at the assignment. :heavy_check_mark:
 10. `core.uninitialized.Branch` -- multiple occurrences of the same error
-  * http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=575
-  * http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=688
-  * http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=797
+  * http://cc.inf.elte.hu:8080/#baseline=119&newcheck=120&report=11764
+  * http://cc.inf.elte.hu:8080/#baseline=119&newcheck=120&report=12012
+  * http://cc.inf.elte.hu:8080/#baseline=119&newcheck=120&report=12164
   * The `end:` "destructor" path does not differentiate on how much "init" steps were successful and always call every "destructor", thus in this case, if no codec is found, the garbade `&(AVFrame*)` is passed.
 11. `core.DivisionByZero` http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=607
 
