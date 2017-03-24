@@ -1,9 +1,9 @@
 ### Baseline:
 ### Curl without xtu - clang 4.0
-http://cc.elte.hu:8080/#run=57
+http://cc.inf.elte.hu:8080/#run=175
 
 ### Curl with XTU - clang 4.0
-http://cc.elte.hu:8080/#run=58
+http://cc.inf.elte.hu:8080/#run=176
 
 ###Summary
 
