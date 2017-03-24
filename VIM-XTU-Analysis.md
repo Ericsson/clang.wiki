@@ -5,7 +5,7 @@ http://cc.inf.elte.hu:8080/#run=193
 ### VIM XTU with XTU - clang 4.0
 http://cc.inf.elte.hu:8080/#run=194
 
-###Summary
+### Summary
 
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
