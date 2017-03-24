@@ -51,4 +51,4 @@ http://cc.inf.elte.hu:8080/#baseline=175&newcheck=176&report=17076
 
 False positive since Curl_ntlm_core_mk_nt_hash(conn->data, conn->passwd, nt_hash) set the nt_hash pointer
 
-http://cc.elte.hu:8080/#baseline=57&newcheck=58&report=5889
+http://cc.inf.elte.hu:8080/#baseline=175&newcheck=176&report=17071
