@@ -11,20 +11,38 @@ Bug numbers do not match those on the linked viewer. The reason behind this is t
 
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|vim| 51| 74 | 40 | 17 | 50 files | 12 files |89.13|162.55|9|11|17|15|
+|vim| 78| 160 | 97| 23 | 61 files | 1 files |145.7|466 + 6|9.5|15|17|21|
+
+New findings
+
+```
+------------------- Bugs grouped by checker ------------------
+------------------------------------------
+Checker ID                         | Count
+------------------------------------------
+NOT FOUND                          | 15   
+core.CallAndMessage                | 7    
+core.NonNullParamChecker           | 18   
+core.NullDereference               | 31   
+core.UndefinedBinaryOperatorResult | 7    
+core.uninitialized.Assign          | 3    
+core.uninitialized.Branch          | 6    
+unix.Malloc                        | 10   
+------------------------------------------
 
 
-|Checker ID                         | Number of new findings |
-|-----------------------------------|------------------------|
-_NOT FOUND_                          | 2       
-core.CallAndMessage                | 2       
-core.NonNullParamChecker           | 8       
-core.NullDereference               | 15      
-core.UndefinedBinaryOperatorResult | 4       
-core.uninitialized.Assign          | 1       
-core.uninitialized.Branch          | 1       
-unix.Malloc                        | 7       
+------------------- Metrics ------------------
+Total # of bugs:             97
+MIN BugPath length:          3
+MAX BugPath length:          93
+Mean length:                 23.9484536082
 
+ %:      25% percentile: 14.0
+ %:      50% percentile: 21.0
+ %:      75% percentile: 32.0
+ %:      90% percentile: 41.0
+
+```
 
 ### Most important true positives found with XTU
 1. core.NullDereference http://md-mtas2.tsp.eth.ericsson.se:4999/#baseline=7&newcheck=8&report=1049
