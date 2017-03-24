@@ -4,7 +4,7 @@ Bug numbers do not match those on the linked viewer. The reason behind this is t
 
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|tmux| 66| 139 | 29| 1 | 133 files | 0 files |56|4.75+95|23|28|17|6|
+|tmux| 66| 139 | 29| 1 | 133 files | 0 files |56|4.75+95|23|28|17|14.5|
 
 ```
 New findings:
