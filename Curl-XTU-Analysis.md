@@ -7,19 +7,31 @@ http://cc.inf.elte.hu:8080/#run=176
 
 ###Summary
 
-Bug numbers do not match those on the linked viewer. The reason behind this is that we used bug deduplication not yet committed into the CodeChecker codebase.
-
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|Curl| 7| 11 | 4| 0| 280 files | 13 files |32.93|54.30|1|1|12|N/A|
+|Curl| 10| 29 | 19| 0| 280 files | 13 files |44|9.24+90.87|1|1|12|N/A|
+
+------------------- Bugs grouped by checker ------------------
+------------------------------------------
+Checker ID                         | Count
+------------------------------------------
+core.NullDereference               | 16   
+core.UndefinedBinaryOperatorResult | 1    
+core.uninitialized.Assign          | 1    
+core.uninitialized.Branch          | 1    
+------------------------------------------
 
 
-|Checker ID                         | Number of new findings |
-|-----------------------------------|------------------------|
-core.NullDereference               |  1       
-core.UndefinedBinaryOperatorResult |  1       
-core.uninitialized.Assign          |  1       
-core.uninitialized.Branch          |  1       
+------------------- Metrics ------------------
+Total # of bugs:             19
+MIN BugPath length:          2
+MAX BugPath length:          41
+Mean length:                 19.0
+
+ %:      25% percentile: 12.0
+ %:      50% percentile: 19.0
+ %:      75% percentile: 24.0
+ %:      90% percentile: 35.0
 
 
 Number of new true positives: 1
