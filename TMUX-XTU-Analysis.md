@@ -1,4 +1,4 @@
-Detailed analysis results of the TMUX project [baseline](http://cc.inf.elte.hu:8080/#run=171), [XTU](http://cc.inf.elte.hu:8080/#run=172)
+Detailed analysis results of the TMUX project [baseline](http://cc.inf.elte.hu:8080/#run=191), [XTU](http://cc.inf.elte.hu:8080/#run=192)
 
 Bug numbers do not match those on the linked viewer. The reason behind this is that we used bug deduplication not yet committed into the CodeChecker codebase.
 
@@ -44,14 +44,16 @@ core.NullDereference | 2
 
 ```
 
-# :ballot_box_with_check: 
 
-1. `core.NonNullParamChecker` http://cc.elte.hu:8080/#baseline=95&newcheck=96&report=10008
+# :ballot_box_with_check: 
+TRUE positives
+
+1. `core.NonNullParamChecker` http://cc.inf.elte.hu:8080/#baseline=191&newcheck=192&report=19688
   * [`cmd_copy_argv(argc, argv)`](https://github.com/tmux/tmux/blob/418ab1a553f46996d3524bab5c81b2c66fa7efc6/cmd.c#L255) contains a branch based on whether an argument is null or not.
   * Thus, here, it could be, that an argument is NULL and we `len` it.
   * (But this is a hard to decide case, as "logic dictates" that the passed arguments does exist and not null strings.)
-2. `unix.Malloc` Potential memory leak: http://cc.elte.hu:8080/#baseline=95&newcheck=96&report=9982
-3. `unix.Malloc` Potential memory leak: http://cc.elte.hu:8080/#baseline=95&newcheck=96&report=10053 and http://cc.elte.hu:8080/#baseline=95&newcheck=96&report=10054 and http://cc.elte.hu:8080/#baseline=95&newcheck=96&report=10044
+2. `unix.Malloc` Potential memory leak: http://cc.inf.elte.hu:8080/#baseline=191&newcheck=192&report=19627
+3. `unix.Malloc` Potential memory leak: http://cc.inf.elte.hu:8080/#baseline=191&newcheck=192&report=19571 and http://cc.inf.elte.hu:8080/#baseline=191&newcheck=192&report=19641 and http://cc.inf.elte.hu:8080/#baseline=191&newcheck=192&report=19640
 
 # :negative_squared_cross_mark: 
 
