@@ -1,33 +1,45 @@
 ### Baseline:
 Memcached without xtu - clang 4.0
-http://cc.elte.hu:8080/#run=61
+http://cc.elte.hu:8080/#run=179
 
 ### Memcached XTU with XTU - clang 4.0
-http://cc.elte.hu:8080/#run=62
+http://cc.elte.hu:8080/#run=180
 
 ###Summary
 
-Bug numbers do not match those on the linked viewer. The reason behind this is that we used bug deduplication not yet committed into the CodeChecker codebase.
-
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|MemcacheD| 16| 27 | 14 | 3 | 35 files | 0 files |26.91|42.82|9.5|8|8.5|58|
+|MemcacheD| 17| 28 | 12 | 3 | 35 files | 0 files |35.05|1.53 + 55.14|10|8.5|8|58|
+
+```
+------------------- NEW Bugs grouped by checker ------------------
+---------------------------------
+Checker ID                | Count
+---------------------------------
+core.CallAndMessage       | 1    
+core.DivideZero           | 1    
+core.NonNullParamChecker  | 2    
+core.NullDereference      | 2    
+core.uninitialized.Assign | 2    
+unix.Malloc               | 4    
+---------------------------------
 
 
-|Checker ID                         | Number of new findings |
-|-----------------------------------|------------------------|
-core.CallAndMessage       | 2       
-core.DivideZero           | 1       
-core.NonNullParamChecker  | 2       
-core.NullDereference      | 2            
-core.uninitialized.Assign | 3             
-unix.Malloc               | 4        
+------------------- Metrics ------------------
+Total # of bugs:             12
+MIN BugPath length:          1
+MAX BugPath length:          29
+Mean length:                 10.75
 
-
+ %:      25% percentile: 2.0
+ %:      50% percentile: 8.0
+ %:      75% percentile: 18.5
+ %:      90% percentile: 24.0
+```
 
 ### Resolved false positives:
 - memcached core.NonNullParamChecker
-  http://cc.elte.hu:8080/#baseline=61&newcheck=62&report=6848
+  http://cc.elte.hu:8080/#run=180&report=18033
 
 ### Remaining false positives:
 - cache.c unix.MallocSizeof
