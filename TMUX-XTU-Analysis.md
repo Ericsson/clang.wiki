@@ -1,18 +1,37 @@
-Detailed analysis results of the TMUX project [baseline](http://cc.inf.elte.hu:8080/#run=95), [XTU](http://cc.inf.elte.hu:8080/#run=96)
+Detailed analysis results of the TMUX project [baseline](http://cc.inf.elte.hu:8080/#run=171), [XTU](http://cc.inf.elte.hu:8080/#run=172)
 
 Bug numbers do not match those on the linked viewer. The reason behind this is that we used bug deduplication not yet committed into the CodeChecker codebase.
 
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|tmux| 49| 77 | 29| 1 | 133 files | 0 files |39|4+75|16|16|17|6|
+|tmux| 66| 139 | 29| 1 | 133 files | 0 files |56|4.75+95|23|28|17|6|
 
-|Checker ID                         | Number of new findings |
-|-----------------------------------|------------------------|
-core.NonNullParamChecker | 2       
-core.NullDereference     | 9       
-unix.API                 |  1       
-unix.Malloc              | 17      
+```
+New findings:
 
+------------------- Bugs grouped by checker ------------------
+--------------------------------
+Checker ID               | Count
+--------------------------------
+core.NonNullParamChecker | 4    
+core.NullDereference     | 29   
+unix.API                 | 1    
+unix.Malloc              | 23   
+--------------------------------
+
+
+------------------- Metrics ------------------
+Total # of bugs:             57
+MIN BugPath length:          2
+MAX BugPath length:          108
+Mean length:                 34.6140350877
+
+ %:      25% percentile: 15.0
+ %:      50% percentile: 28.0
+ %:      75% percentile: 45.0
+ %:      90% percentile: 87.0
+
+```
 # :ballot_box_with_check: 
 
 1. `core.NonNullParamChecker` http://cc.elte.hu:8080/#baseline=95&newcheck=96&report=10008
