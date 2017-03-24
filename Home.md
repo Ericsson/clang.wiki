@@ -1,4 +1,4 @@
-#Clang Cross Translational Unit Analaysis Project Page
+# Clang Cross Translational Unit Analysis
 
 ## Motivation
 
