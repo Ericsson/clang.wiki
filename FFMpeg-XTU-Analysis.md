@@ -4,23 +4,21 @@
 
 ## Summary
 
-Bug numbers do not match those on the linked viewer. The reason behind this is that we used bug deduplication not yet committed into the CodeChecker codebase.
-
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|FFMpeg| 339| 399 | 101| 41| 1559 files | 4 files |403|60+963|7|9|16|14|
+|FFMpeg| 396| 513 | 141| 46| 1559 files | 4 files |403|60+963|8|10|17|14|
 
 
 |Checker ID                         | Number of new findings |
 |-----------------------------------|------------------------|
 |core.CallAndMessage                |  5 |      
 |core.DivideZero                    | 5 |      
-|core.NonNullParamChecker           | 12 |     
-|core.NullDereference               | 18 |     
-|core.UndefinedBinaryOperatorResult | 21 |     
-|core.uninitialized.Assign          | 11 |     
-|core.uninitialized.Branch          | 6  |     
-|unix.Malloc                        | 23 |     
+|core.NonNullParamChecker           | 36 |     
+|core.NullDereference               | 19 |     
+|core.UndefinedBinaryOperatorResult | 26 |     
+|core.uninitialized.Assign          | 12 |     
+|core.uninitialized.Branch          | 9  |     
+|unix.Malloc                        | 29 |     
 
 ## :white_check_mark: Most important true positives found with XTU
 
