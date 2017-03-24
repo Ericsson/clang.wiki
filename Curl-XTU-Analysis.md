@@ -11,7 +11,8 @@ http://cc.inf.elte.hu:8080/#run=176
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 |Curl| 10| 29 | 19| 0| 280 files | 13 files |44|9.24+90.87|1|1|12|N/A|
 
-``
+```
+
 ------------------- Bugs grouped by checker ------------------
 ------------------------------------------
 Checker ID                         | Count
@@ -33,7 +34,8 @@ Mean length:                 19.0
  %:      50% percentile: 19.0
  %:      75% percentile: 24.0
  %:      90% percentile: 35.0
-``
+```
+
 
 Number of new true positives: 1
 
