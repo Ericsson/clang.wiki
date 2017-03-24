@@ -32,6 +32,18 @@ Mean length:                 34.6140350877
  %:      90% percentile: 87.0
 
 ```
+
+Disappeared findings:
+```
+------------------- Bugs grouped by checker ------------------
+----------------------------
+Checker ID           | Count
+----------------------------
+core.NullDereference | 2    
+----------------------------
+
+```
+
 # :ballot_box_with_check: 
 
 1. `core.NonNullParamChecker` http://cc.elte.hu:8080/#baseline=95&newcheck=96&report=10008
