@@ -8,7 +8,7 @@ Bug numbers do not match those on the linked viewer. The reason behind this is t
 
 |Analyzed project| All Non-CTU Findings (baseline)|All CTU Findings|New CTU findings | Disappeared findings | Successfully analyzed | Failed to analyze | Analysis Time (baseline)[s]|Analysis Time XTU (1st Phase + 2nd Phase)[s]|Median of bug path length (BPL) in baseline|Median of BPL CTU|Median of BPL of new findings|Median of BPL of disappeared findings|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-|FFMpeg| 339| 399 | 101| 41| 1555 files | 8 files |318|44+693|7|9|16|14|
+|FFMpeg| 339| 399 | 101| 41| 1559 files | 4 files |403|60+963|7|9|16|14|
 
 
 |Checker ID                         | Number of new findings |
@@ -40,14 +40,14 @@ Bug numbers do not match those on the linked viewer. The reason behind this is t
 
 ## :negative_squared_cross_mark: False positives
 
-1. `core.NullDereference` http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=774
+1. `core.NullDereference` http://cc.inf.elte.hu:8080/#baseline=177&newcheck=178&report=17592
   * **Unlikely** to happen, as _BugPath_ involves FFMpeg getting used with an unknown protocol.
-2. `core.DivisionByZero` http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=528
+2. `core.DivisionByZero` http://cc.inf.elte.hu:8080/#baseline=177&newcheck=178&report=17767
   * Analyser didn't enter `av_mul_q`
-3. `core.uninitialized.Branch` http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=708 and http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=907
+3. `core.uninitialized.Branch` http://cc.inf.elte.hu:8080/#baseline=177&newcheck=178&report=17679
   * Human code analysis reveals that the [documentation indicates](https://www.ffmpeg.org/doxygen/2.1/structAVCodecInternal.html#a9f8f26329c41879827d30d91fba0ca41) that the library user **MUST** set a certain variable to a certain value, after which the bug isn't relevant anymore, as _threaded frames_ will properly be allocated.
-4. `core.uninitialized.Branch` http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=907 :negative_squared_cross_mark:
+4. `core.uninitialized.Branch` http://cc.inf.elte.hu:8080/#baseline=177&newcheck=178&report=17781 :negative_squared_cross_mark:
   * In line `2466`, `pb` is initialised, after which this `pb` is contained in the ptr `s->pb`. `avio_read()` is called with this `s->pb` in line `2293` (which still exists and points to valid memory), though the checker says it (`s` in the function, which got `s->pb` as argument) is garbage.
-5. `core.DivisionByZero` http://cc.elte.hu:8080/#baseline=1&newcheck=2&report=572
+5. `core.DivisionByZero` http://cc.inf.elte.hu:8080/#baseline=177&newcheck=178&report=17781
   * _Assuming `gcd` is 0_ is pretty much impossible for rational numbers.
   * **NOTE!** `av_gcd()` has undefined behaviour if we query `gcd( [<= 0], [<= 0])` but in this context, these are positive integers... (sampling ratios, frame-per-sec, etc.)
