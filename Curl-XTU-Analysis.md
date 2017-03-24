@@ -12,7 +12,7 @@ http://cc.inf.elte.hu:8080/#run=176
 |Curl| 10| 29 | 19| 0| 280 files | 13 files |44|9.24+90.87|1|1|12|N/A|
 
 ```
-
+NEW FINDINGS
 ------------------- Bugs grouped by checker ------------------
 ------------------------------------------
 Checker ID                         | Count
