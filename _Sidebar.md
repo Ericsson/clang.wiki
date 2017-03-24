@@ -1,6 +1,6 @@
- * [Home](Home)
- * [EuroLLVM '17 _Extended_ abstract](Euro-LLVM-17-Extended-Abstract)
- * Analyzed projects
+ * [**Home**](Home)
+ * [`EuroLLVM` '17 _Extended_ abstract](Euro-LLVM-17-Extended-Abstract)
+ * **Analyzed projects**
    * [cURL](Curl-XTU-Analysis)
    * [FFMpeg](FFMpeg-XTU-Analysis)
    * [memcacheD](Memcached-XTU-Analysis)
