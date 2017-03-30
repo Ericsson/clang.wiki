@@ -1,12 +1,3 @@
-## Additional ideas for the presentation
-* CTU is great for finding One Definition Rule violations! We found one in ffmpeg.
-* USR instead of mangled name?
-* ASTImporter is hard to test. How to validate all the AST invariants? Running static analyzer on the imported AST helps with that. Lots of asserts are checked in debug builds.
-* Expansion/Spelling locations are not properly imported, issues with diagnosing CTU results inside macro expansions.
-* How to support incremental analysis in a cross TU setting? Check global call graph and calculate which TUs to recheck? It will no longer feel incremental that way!
-* Same bug on different paths amplified
-* Memory profiling
-
 ## Abstract
 
 Today Clang SA can perform (context-sensitive) inter-procedural analysis for C,C++ and Objective C files by ''inlining'' the called function into the callers context. This means that that the full calling context (assumptions about function parameters, global variables) is passed when analyzing the called function and then the assumptions about the returned value is passed back to the caller. This works well for function calls within a translation unit (TU), but when the symbolic execution reaches a function that is implemented in another TU, the analyzer engine skips the analysis of the called function definition. In particular, assumptions about references and pointers passed as function parameter get invalidated, and the return value of the function will be unknown. Loosing precision this way may lead to false positive and false negative findings.
@@ -105,3 +96,11 @@ This work is based on earlier work of Aleksei Sidorin , Artem Dergachev et al. S
 
 [6] CUrl project, https://github.com/curl/curl
 
+## Additional ideas for the presentation
+* CTU is great for finding One Definition Rule violations! We found one in ffmpeg.
+* USR instead of mangled name?
+* ASTImporter is hard to test. How to validate all the AST invariants? Running static analyzer on the imported AST helps with that. Lots of asserts are checked in debug builds.
+* Expansion/Spelling locations are not properly imported, issues with diagnosing CTU results inside macro expansions.
+* How to support incremental analysis in a cross TU setting? Check global call graph and calculate which TUs to recheck? It will no longer feel incremental that way!
+* Same bug on different paths amplified
+* Memory profiling
