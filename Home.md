@@ -1,5 +1,7 @@
 # Clang Cross Translational Unit Analysis
 
+##Compiles with LLVM commit ff14b9ebc7a06ecd170651ecfeb4e4a26bcd4b31
+
 ## Motivation
 
 The goal of this project is to improve clang static analyzer to be able to detect bugs that span multiple translation units (TU). 
