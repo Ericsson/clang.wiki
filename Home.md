@@ -3,6 +3,8 @@
 ## Compilation
 The CTU-OS branch compiles with LLVM commit 7d66f52694bdfabf0081a1d40b99fca0c189a988
 
+The CTU-MASTER branch compiles with LLVM commit 4448b5e9258b0d69bb4bb3906bf5547117031cbc
+
 ## Motivation
 
 The goal of this project is to improve clang static analyzer to be able to detect bugs that span multiple translation units (TU). 
