@@ -1,9 +1,10 @@
 # Clang Cross Translational Unit Analysis
 
-## Compilation
-The CTU-OS branch compiles with LLVM commit 7dab9bfe3016988a518ea5868cbf0457d335a356
+## Compilation: What LLVM commit to use?
 
-The CTU-MASTER branch compiles with LLVM commit 7dab9bfe3016988a518ea5868cbf0457d335a356
+Branch `ctu-os` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
+
+Branch `ctu-master` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
 
 ## Motivation
 
