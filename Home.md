@@ -6,6 +6,12 @@ Branch `ctu-os` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
 
 Branch `ctu-master` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
 
+## *If* you want to use `clang-tools-extra`:
+
+Branch `ctu-os` -> CTE commit `68cef18a32a356abc0e6f88c5d298bad5894b695`
+
+Branch `ctu-master` -> CTE commit `68cef18a32a356abc0e6f88c5d298bad5894b695`
+
 ## Motivation
 
 The goal of this project is to improve clang static analyzer to be able to detect bugs that span multiple translation units (TU). 
