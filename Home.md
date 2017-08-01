@@ -4,13 +4,13 @@
 
 Branch `ctu-os` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
 
-Branch `ctu-master` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
+Branch `ctu-master` -> LLVM commit `b20d324de517c95e5cb01e88f78855b3d0e10d51`
 
 ## *If* you want to use `clang-tools-extra`:
 
 Branch `ctu-os` -> CTE commit `cdfb024e2f69e1466479278579623167799bca5f`
 
-Branch `ctu-master` -> CTE commit `cdfb024e2f69e1466479278579623167799bca5f`
+Branch `ctu-master` -> CTE commit `79bc4da392cc5b967451cbe423756976a525cfbd`
 
 ## Motivation
 
