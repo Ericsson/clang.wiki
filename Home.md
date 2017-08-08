@@ -2,15 +2,20 @@
 
 ## Compilation: What LLVM commit to use?
 
-Branch `ctu-os` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
+Branch `ctu-clang5` -> LLVM commit `b20d324de517c95e5cb01e88f78855b3d0e10d51`
 
 Branch `ctu-master` -> LLVM commit `b20d324de517c95e5cb01e88f78855b3d0e10d51`
 
+Branch `ctu-os` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
+
+
 ## *If* you want to use `clang-tools-extra`:
 
-Branch `ctu-os` -> CTE commit `cdfb024e2f69e1466479278579623167799bca5f`
+Branch `ctu-clang5` -> CTE commit `619d067acc7165aed1bb8ff86f9579ec666777fa`
 
 Branch `ctu-master` -> CTE commit `619d067acc7165aed1bb8ff86f9579ec666777fa`
+
+Branch `ctu-os` -> CTE commit `cdfb024e2f69e1466479278579623167799bca5f`
 
 ## Motivation
 
