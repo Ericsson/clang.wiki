@@ -13,7 +13,7 @@ Branch `ctu-os` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
 
 Branch `ctu-clang5` -> CTE commit `619d067acc7165aed1bb8ff86f9579ec666777fa`
 
-Branch `ctu-master` -> CTE commit `00708415fb45c18f9871def78647dd555c253e0b`
+Branch `ctu-master` -> CTE commit `ea1b4cd563843284e8d20f132d63b6e85deadf70`
 
 Branch `ctu-os` -> CTE commit `cdfb024e2f69e1466479278579623167799bca5f`
 
