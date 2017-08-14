@@ -1,7 +1,7 @@
 Clang Cross Translational Unit (CTU) Static Analysis
 ====================================================
 
-The goal of this project is to improve the Clang Static Analyzer to be able to detect bugs that span multiple translation units (TUs). CTU analysis has been presented at [**EuroLLVM '17**](http://llvm.org/devmtg/2017-03//2017/02/20/accepted-sessions.html#7).
+The goal of this project is to improve the Clang Static Analyzer to be able to detect bugs that span multiple translation units (TUs). CTU analysis has been presented at [**EuroLLVM '17**](http://llvm.org/devmtg/2017-03//2017/02/20/accepted-sessions.html#7) (see the submitted [Extended abstract](Euro-LLVM-17-Extended-Abstract) for a more in-depth overview.)
 
 ## Usage
 
@@ -33,11 +33,15 @@ Branch `ctu-master` -> CTE commit `ea1b4cd563843284e8d20f132d63b6e85deadf70`
 
 Branch `ctu-os` -> CTE commit `cdfb024e2f69e1466479278579623167799bca5f`
 
+----
+
 ## Approach
 
 Today, Clang SA can perform (context-sensitive) inter-procedural analysis by "inlining" the called function into the callers context. This means that function parameters (including all constraints) are passed to the called function and the return value of the function is passed back to the caller. This works well for function calls within a translation unit, but when the symbolic execution reaches a function that is implemented in another TU, the analyzer engine handles it as "unknown".
 
 In this project we are working on a method which enables CTU analysis by inlining external function definitions using Clang's existing [`ASTImporter`](http://clang.llvm.org/doxygen/classclang_1_1ASTImporter.html) functionality.
+
+The [EuroLLVM '17 Extended abstract](Euro-LLVM-17-Extended-Abstract) contains a more in-depth description in white paper style.
 
 ### Two-pass analysis
 
