@@ -6,4 +6,6 @@
    * [memcacheD](Memcached-XTU-Analysis)
    * [tmux](TMUX-XTU-Analysis)
    * [vim](VIM-XTU-Analysis)
- * [Navigatable analysis results](http://cc.elte.hu)
+ * *External resources*
+   * [Navigatable analysis results](http://cc.elte.hu)
+   * [`ctu-os` Phabricator review](http://reviews.llvm.org/D30691)
