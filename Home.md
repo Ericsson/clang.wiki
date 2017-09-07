@@ -26,7 +26,7 @@ The `ctu-os` branch collects commits and changes that are [currently undergoing 
 
 Branch `ctu-clang5` -> LLVM commit `657c31173ea30090583e40c7a9204561d9c2d8c4`
 
-Branch `ctu-master` -> LLVM commit `1de13c0dfce98ff01dda7f27c75f4f6bc628877c`
+Branch `ctu-master` -> LLVM commit `8a2fcfe5bef82d0c9249af74990ab54612f0dfc4`
 
 Branch `ctu-os` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
 
@@ -34,7 +34,7 @@ Branch `ctu-os` -> LLVM commit `7dab9bfe3016988a518ea5868cbf0457d335a356`
 
 Branch `ctu-clang5` -> CTE commit `58cffec4d74b21c1097de4298e637a31c637851a`
 
-Branch `ctu-master` -> CTE commit `1faaa79f8b8a989bf813dcbd2590265433531ae1`
+Branch `ctu-master` -> CTE commit `e790a95e604b660264b68d74af6d891e576fa42a`
 
 Branch `ctu-os` -> CTE commit `cdfb024e2f69e1466479278579623167799bca5f`
 
