@@ -24,7 +24,7 @@ The `ctu-os` branch collects commits and changes that are [currently undergoing 
 
 ### Which LLVM commit to use?
 
-Branch `ctu-clang5` -> LLVM commit `657c31173ea30090583e40c7a9204561d9c2d8c4`
+Branch `ctu-clang5` -> LLVM commit `1368f4044e62cad4316da638d919a93fd3ac3fe6`
 
 Branch `ctu-master` -> LLVM commit `8a2fcfe5bef82d0c9249af74990ab54612f0dfc4`
 
@@ -32,7 +32,7 @@ Branch `ctu-os` -> LLVM commit `d900f82d61f495ce128b99de4d35cccb8bf1e8be`
 
 ### *If* you want to use `clang-tools-extra` (e.g. `clang-tidy`):
 
-Branch `ctu-clang5` -> CTE commit `58cffec4d74b21c1097de4298e637a31c637851a`
+Branch `ctu-clang5` -> CTE commit `bf75b14aaf1c50decb69deaa9cd0b46c2b3dddc6`
 
 Branch `ctu-master` -> CTE commit `e790a95e604b660264b68d74af6d891e576fa42a`
 
