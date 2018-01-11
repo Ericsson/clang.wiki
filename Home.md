@@ -28,7 +28,7 @@ Branch `ctu-clang5` -> LLVM commit `1368f4044e62cad4316da638d919a93fd3ac3fe6`
 
 Branch `ctu-master` -> LLVM commit `8a2fcfe5bef82d0c9249af74990ab54612f0dfc4`
 
-Branch `ctu-os` -> LLVM commit `d900f82d61f495ce128b99de4d35cccb8bf1e8be`
+Branch `ctu-os` -> LLVM commit `9901953429f6e4519760d62761d5555cbafbd24f`
 
 ### *If* you want to use `clang-tools-extra` (e.g. `clang-tidy`):
 
@@ -36,7 +36,7 @@ Branch `ctu-clang5` -> CTE commit `bf75b14aaf1c50decb69deaa9cd0b46c2b3dddc6`
 
 Branch `ctu-master` -> CTE commit `e790a95e604b660264b68d74af6d891e576fa42a`
 
-Branch `ctu-os` -> CTE commit `b3f031f8443fa17026a8dbbc6fb880248bea937c`
+Branch `ctu-os` -> CTE commit `b958885f42c75678a1eb8021301612935caf4fa1`
 
 ----
 
