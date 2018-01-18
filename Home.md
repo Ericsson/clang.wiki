@@ -54,7 +54,7 @@ These scripts assume that the CTU clang and CodeChecker are available in the `PA
 
 * Some error may occur because of missing header files (`stddef.h`, `stdarg.h`, etc.) These have to be copied to their place, where the error message indicates from clang/install/lib/clang/<version>/include/.
 
-*If externalFnMap.txt is missing then it is in the wrong directory. `ctu-dir` contains a directory named an architecture (e.g. powerpc). This has to be renamed to whatever is needed on the current architecture (`x86_64`).
+* If externalFnMap.txt is missing then it is in the wrong directory. `ctu-dir` contains a directory named an architecture (e.g. powerpc). This has to be renamed to whatever is needed on the current architecture (`x86_64`).
 
 ### How to debug ASTImporter
 This CTU implementation heavily relies on the [ASTImporter](https://clang.llvm.org/doxygen/classclang_1_1ASTImporter.html) library as it imports the implementation of functions from foreign Translation Units.
@@ -74,10 +74,11 @@ clang -cc1 -ast-dump main_all.cpp > single_file_ast.txt
 
 #compare the ASTs using meld
 meld ./single_file_ast.txt merged_ast.txt
+```
 
 any structural deviation in the `merged_ast.txt` is a potential fault in merge.
 See for example [A typical error in the merged ast](https://user-images.githubusercontent.com/8030953/35057114-dd96901a-fbab-11e7-9620-1c2539a85115.png)
-```
+
 
 
 ----
