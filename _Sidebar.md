@@ -1,5 +1,5 @@
  * [**Home**](Home)
- * [**Usage of CTU**](usage)
+ * [**Usage of CTU Analysis**](#usage)
  * [**Compilation**](#compilation)
  * [**Develop and debug CTU**](#debugging-and-development)
  * [`EuroLLVM` '17 _Extended_ abstract](Euro-LLVM-17-Extended-Abstract)
