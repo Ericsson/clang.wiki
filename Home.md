@@ -38,7 +38,23 @@ Branch `ctu-master` -> CTE commit `e790a95e604b660264b68d74af6d891e576fa42a`
 
 Branch `ctu-os` -> CTE commit `b958885f42c75678a1eb8021301612935caf4fa1`
 
-#How to debug ASTImporter
+## Debugging and Development
+### Reproducing a CTU crashes
+Assuming that you used CodeChecker to run CTU analysis.
+
+These CodeChecker debug tools help to prepare to log file so a CTU can be reproducible on another machine: [Debug Scripts](https://github.com/Ericsson/codechecker/blob/master/scripts/debug_tools/README.md)
+
+These scripts assume that the CTU clang and CodeChecker are available in the `PATH` environment variable. The following command prepares the commands which reproduce the error:
+
+`prepare_all_cmd_for_ctu.py --sources_root /<path_to>/sources-root/ --report_dir /<path_to>/reports/ --clang /<path_to>/clang++ --clang_plugin_name libericsson --clang_plugin_path /<path_to>/codechecker_core/build/libericsson-checkers.so`
+
+''Known issues:''
+
+Error messages may inform you that some directories don't exist. These have to be created manually until this is done by the script itself. By the way these directories are used as current working directory for running the analysis.
+Some error may occur because of missing header files (stddef.h, stdarg.h, etc.) These have to be copied to their place, where the error message indicates from clang/install/lib/clang/<version>/include/.
+If externalFnMap.txt is missing then it is in the wrong directory. ctu-dir contains a directory named an architecture (e.g. powerpc). This has to be renamed to whatever is needed on the current architecture (x86_64).
+
+### How to debug ASTImporter
 This CTU implementation heavily relies on the [ASTImporter](https://clang.llvm.org/doxygen/classclang_1_1ASTImporter.html) library as it imports the implementation of functions from foreign Translation Units.
 
 It is essential that we get a valid AST after importing. It is a common fault that after import, the resulting merged AST gets corrupt which prevents Clang Static Analyzer to work properly on the AST.
