@@ -76,7 +76,7 @@ clang -cc1 -ast-dump main_all.cpp > single_file_ast.txt
 meld ./single_file_ast.txt merged_ast.txt
 
 any structural deviation in the `merged_ast.txt` is a potential fault in merge.
-
+See for example [A typical error in the merged ast](https://user-images.githubusercontent.com/8030953/35057114-dd96901a-fbab-11e7-9620-1c2539a85115.png)
 ```
 
 
