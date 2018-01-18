@@ -38,6 +38,30 @@ Branch `ctu-master` -> CTE commit `e790a95e604b660264b68d74af6d891e576fa42a`
 
 Branch `ctu-os` -> CTE commit `b958885f42c75678a1eb8021301612935caf4fa1`
 
+#How to debug ASTImporter
+This CTU implementation heavily relies on the [ASTImporter](https://clang.llvm.org/doxygen/classclang_1_1ASTImporter.html) library as it imports the implementation of functions from foreign Translation Units.
+
+It is essential that we get a valid AST after importing. It is a common fault that after import, the resulting merged AST gets corrupt which prevents Clang Static Analyzer to work properly on the AST.
+
+Let's say that we want to verify how `myclass.cpp` and `main.cpp` is merged.
+```bash
+#Create the binary dump of the to-be-merged cpp file
+clang -cc1 -emit-pch -o myclass.ast ./myclass.cpp
+#Call Clang to merge create a textual dump of the ast
+clang -cc1 -ast-merge ./myclass.ast -ast-dump main.cpp > merged_ast.txt
+
+#create dump of the single file AST
+cat myclass.cpp main.cpp > main_all.cpp
+clang -cc1 -ast-dump main_all.cpp > single_file_ast.txt
+
+#compare the ASTs using meld
+meld ./single_file_ast.txt merged_ast.txt
+
+any structural deviation in the `merged_ast.txt` is a potential fault in merge.
+
+```
+
+
 ----
 
 ## Approach
