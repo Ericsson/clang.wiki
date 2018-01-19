@@ -7,11 +7,11 @@ The goal of this project is to improve the Clang Static Analyzer to be able to d
 
 To use CTU static analysis, you **need to build** a version of Clang which supports this feature. (See in _Compilation_.) Invoking the analyzer requires some special arguments (for an in-depth explanation, see _Approach_), we suggest **using [CodeChecker](http://github.com/Ericsson/codechecker)** to invoke the analyzer. (See [Cross Translation Unit analysis with CodeChecker](https://github.com/Ericsson/codechecker/blob/master/docs/user_guide.md#-cross-translation-unit-ctu-analysis-mode).) [`scan-build-py`](https://github.com/rizsotto/scan-build/pull/87) is currently in the process of supporting CTU.
 
-# Compile this clang version.
-# Clone CodeChecker from https://github.com/Ericsson/codechecker and create a package.
-# Add the newly built clang to your PATH.
-# CodeChecker will use the CTU capable Clang. If all goes well, --ctu switch will be available in CodeChecker help.
-# The CTU analysis can be performed as described in [Cross Translation Unit analysis with CodeChecker](https://github.com/Ericsson/codechecker/blob/master/docs/user_guide.md#-cross-translation-unit-ctu-analysis-mode).)
+1. Compile this clang version.
+2. Clone CodeChecker from https://github.com/Ericsson/codechecker and create a package.
+3. Add the newly built clang to your PATH.
+4. CodeChecker will use the CTU capable Clang. If all goes well, --ctu switch will be available in CodeChecker help.
+5. The CTU analysis can be performed as described in [Cross Translation Unit analysis with CodeChecker](https://github.com/Ericsson/codechecker/blob/master/docs/user_guide.md#-cross-translation-unit-ctu-analysis-mode).)
 
 To analyze your project in strict mode (error on import failures) pass this parameter to clang:
 ```
