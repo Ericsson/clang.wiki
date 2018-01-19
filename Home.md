@@ -7,11 +7,16 @@ The goal of this project is to improve the Clang Static Analyzer to be able to d
 
 To use CTU static analysis, you **need to build** a version of Clang which supports this feature. (See in _Compilation_.) Invoking the analyzer requires some special arguments (for an in-depth explanation, see _Approach_), we suggest **using [CodeChecker](http://github.com/Ericsson/codechecker)** to invoke the analyzer. (See [Cross Translation Unit analysis with CodeChecker](https://github.com/Ericsson/codechecker/blob/master/docs/user_guide.md#-cross-translation-unit-ctu-analysis-mode).) [`scan-build-py`](https://github.com/rizsotto/scan-build/pull/87) is currently in the process of supporting CTU.
 
+# Compile this clang version.
+# Clone CodeChecker from https://github.com/Ericsson/codechecker and create a package.
+# Add the newly built clang to your PATH.
+# CodeChecker will use the CTU capable Clang. If all goes well, --ctu switch will be available in CodeChecker help.
+# The CTU analysis can be performed as described in [Cross Translation Unit analysis with CodeChecker](https://github.com/Ericsson/codechecker/blob/master/docs/user_guide.md#-cross-translation-unit-ctu-analysis-mode).)
+
 To analyze your project in strict mode (error on import failures) pass this parameter to clang:
 ```
 -Werror=odr
 ```
-
 ## Compilation
 
 You can build a version of Clang by checking out our repository. The commits below tell you which [LLVM](https://github.com/llvm-mirror/llvm/) and [clang-tools-extra](https://github.com/llvm-mirror/clang-tools-extra) Git commit to use. To build clang, use [the same procedure as usual](http://clang.llvm.org/get_started.html), but with the commits described below.
@@ -43,6 +48,7 @@ Branch `ctu-master` -> CTE commit `e790a95e604b660264b68d74af6d891e576fa42a`
 Branch `ctu-os` -> CTE commit `b958885f42c75678a1eb8021301612935caf4fa1`
 
 ## Debugging and Development
+
 ### Reproducing a CTU crashes
 Assuming that you used CodeChecker to run CTU analysis.
 
