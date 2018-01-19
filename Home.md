@@ -7,7 +7,11 @@ The goal of this project is to improve the Clang Static Analyzer to be able to d
 
 To use CTU static analysis, you **need to build** a version of Clang which supports this feature. (See in _Compilation_.) Invoking the analyzer requires some special arguments (for an in-depth explanation, see _Approach_), we suggest **using [CodeChecker](http://github.com/Ericsson/codechecker)** to invoke the analyzer. (See [Cross Translation Unit analysis with CodeChecker](https://github.com/Ericsson/codechecker/blob/master/docs/user_guide.md#-cross-translation-unit-ctu-analysis-mode).) [`scan-build-py`](https://github.com/rizsotto/scan-build/pull/87) is currently in the process of supporting CTU.
 
-1. Compile this clang version.
+1. Compile this clang version. Tips for cmake options for 
+
+* **production mode** : `cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_ENABLE_ASSERTIONS=OFF -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=<install_directory> ../llvm/`
+* **debug** mode: `cmake -DCMAKE_BUILD_TYPE=Debug -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_ENABLE_ASSERTIONS=ON -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=<install_directory> ../llvm/`
+
 2. Clone CodeChecker from https://github.com/Ericsson/codechecker and create a package.
 3. Add the newly built clang to your PATH.
 4. CodeChecker will use the CTU capable Clang. If all goes well, --ctu switch will be available in CodeChecker help.
