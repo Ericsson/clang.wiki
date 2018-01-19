@@ -55,6 +55,8 @@ Branch `ctu-os` -> CTE commit `b958885f42c75678a1eb8021301612935caf4fa1`
 
 ### Reproducing a CTU crashes
 Assuming that you used CodeChecker to run CTU analysis.
+You can find clang crashes in the `failed` folder of the `report` directory (`CodeChecker analyze --ctu -o <report_dir>`).
+This section describes how to reproduce such a crash on an other machine.
 
 These CodeChecker debug tools help to prepare to log file so a CTU can be reproducible on another machine: [Debug Scripts](https://github.com/Ericsson/codechecker/blob/master/scripts/debug_tools/README.md)
 
